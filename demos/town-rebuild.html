@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>城鎮重建｜玩法展示</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#07060a;
+  font-family:"Noto Serif TC","Microsoft JhengHei","PingFang TC",serif;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation}
+:root{--cityFull:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22720%22%20height%3D%221280%22%20viewBox%3D%220%200%20720%201280%22%3E%3Crect%20width%3D%22720%22%20height%3D%221280%22%20fill%3D%22%23183f42%22/%3E%3Cpath%20d%3D%22M360%200V1280M0%20470H720M0%20810H720%22%20stroke%3D%22%23b0ab86%22%20opacity%3D%22.27%22%20stroke-width%3D%2252%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22205%22%20width%3D%22624%22%20height%3D%22865%22%20rx%3D%2238%22%20fill%3D%22none%22%20stroke%3D%22%23c1a97f%22%20opacity%3D%22.48%22%20stroke-width%3D%227%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22280%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%23547a72%22%20stroke%3D%22%2395b8a1%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M113%20350%20L168%20304%20L223%20350%20V405%20H113Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22400%22%20y%3D%22260%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%23547a72%22%20stroke%3D%22%2395b8a1%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M423%20330%20L478%20284%20L533%20330%20V385%20H423Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22610%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%23547a72%22%20stroke%3D%22%2395b8a1%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M143%20680%20L198%20634%20L253%20680%20V735%20H143Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22450%22%20y%3D%22590%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%23547a72%22%20stroke%3D%22%2395b8a1%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M473%20660%20L528%20614%20L583%20660%20V715%20H473Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22100%22%20y%3D%22870%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%23547a72%22%20stroke%3D%22%2395b8a1%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M123%20940%20L178%20894%20L233%20940%20V995%20H123Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22445%22%20y%3D%22860%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%23547a72%22%20stroke%3D%22%2395b8a1%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M468%20930%20L523%20884%20L578%20930%20V985%20H468Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3C/svg%3E");--cityRuin:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22720%22%20height%3D%221280%22%20viewBox%3D%220%200%20720%201280%22%3E%3Crect%20width%3D%22720%22%20height%3D%221280%22%20fill%3D%22%23313637%22/%3E%3Cpath%20d%3D%22M360%200V1280M0%20470H720M0%20810H720%22%20stroke%3D%22%23b0ab86%22%20opacity%3D%22.27%22%20stroke-width%3D%2252%22/%3E%3Crect%20x%3D%2248%22%20y%3D%22205%22%20width%3D%22624%22%20height%3D%22865%22%20rx%3D%2238%22%20fill%3D%22none%22%20stroke%3D%22%23c1a97f%22%20opacity%3D%22.48%22%20stroke-width%3D%227%22/%3E%3Crect%20x%3D%2290%22%20y%3D%22280%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%234a5050%22%20stroke%3D%22%23616664%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M113%20350%20L168%20304%20L223%20350%20V405%20H113Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22400%22%20y%3D%22260%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%234a5050%22%20stroke%3D%22%23616664%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M423%20330%20L478%20284%20L533%20330%20V385%20H423Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22610%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%234a5050%22%20stroke%3D%22%23616664%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M143%20680%20L198%20634%20L253%20680%20V735%20H143Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22450%22%20y%3D%22590%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%234a5050%22%20stroke%3D%22%23616664%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M473%20660%20L528%20614%20L583%20660%20V715%20H473Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22100%22%20y%3D%22870%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%234a5050%22%20stroke%3D%22%23616664%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M123%20940%20L178%20894%20L233%20940%20V995%20H123Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22445%22%20y%3D%22860%22%20width%3D%22156%22%20height%3D%22150%22%20rx%3D%2218%22%20fill%3D%22%234a5050%22%20stroke%3D%22%23616664%22%20stroke-width%3D%224%22/%3E%3Cpath%20d%3D%22M468%20930%20L523%20884%20L578%20930%20V985%20H468Z%22%20fill%3D%22none%22%20stroke%3D%22%23b5a47c%22%20stroke-width%3D%226%22/%3E%3C/svg%3E");
+  --icWood:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%236d8056%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E6%9C%A8%3C/text%3E%3C/svg%3E");--icIron:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23647782%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E9%90%B5%3C/text%3E%3C/svg%3E");--icTroop:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23a56d51%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E5%85%B5%3C/text%3E%3C/svg%3E");
+  --icBuild:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23876d52%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E5%BB%BA%3C/text%3E%3C/svg%3E");--icCity:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%233c7374%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E5%9F%8E%3C/text%3E%3C/svg%3E");--icGeneral:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%2365704b%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E5%B0%87%3C/text%3E%3C/svg%3E");
+  --icPlan:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23496e83%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E8%AC%80%3C/text%3E%3C/svg%3E");--icArmy:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23825c58%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E8%BB%8D%3C/text%3E%3C/svg%3E");--icWorld:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23577668%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E5%9C%B0%3C/text%3E%3C/svg%3E");
+  --icGift:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2220.0%22%20fill%3D%22%23906b3b%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2237.0%22%3E%E7%A6%AE%3C/text%3E%3C/svg%3E");
+  --gold:#d8a33d;--goldL:#ffe9a8;--panel:linear-gradient(180deg,rgba(30,22,12,.96),rgba(11,8,5,.97))}
+#stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;
+  transform-origin:50% 50%;overflow:hidden;background:#07060a}
+
+/* ================= 場景 ================= */
+#cityFull{position:absolute;inset:0;background:var(--cityFull) center/cover no-repeat}
+#cityRuin{position:absolute;inset:0;background:var(--cityRuin) center/cover no-repeat;
+  opacity:1;transition:opacity 1.1s ease}
+.patch{position:absolute;width:360px;height:360px;opacity:0;
+  background-image:var(--cityFull);background-size:720px 1280px;background-repeat:no-repeat;
+  -webkit-mask-image:radial-gradient(closest-side,#000 52%,rgba(0,0,0,.35) 78%,transparent 100%);
+  mask-image:radial-gradient(closest-side,#000 52%,rgba(0,0,0,.35) 78%,transparent 100%);
+  transition:opacity .85s ease}
+.patch.on{opacity:1}
+#dust{position:absolute;inset:0;pointer-events:none;opacity:1;transition:opacity 1.2s ease}
+#dust i{position:absolute;width:6px;height:6px;border-radius:50%;
+  background:rgba(206,198,186,.5);animation:drift 9s linear infinite}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}
+  100%{transform:translate(-40px,-320px);opacity:0}}
+#vig{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(120% 64% at 50% 48%,rgba(0,0,0,0) 42%,rgba(0,0,0,.62) 100%),
+  linear-gradient(180deg,rgba(6,5,8,.95) 0%,rgba(6,5,8,.14) 24%,rgba(6,5,8,.26) 60%,rgba(6,5,8,.96) 100%)}
+
+/* ================= 左右龍柱裝飾（仿遊戲邊框）================= */
+.pillar{position:absolute;top:118px;bottom:150px;width:16px;z-index:14;pointer-events:none;
+  background:linear-gradient(180deg,rgba(216,163,61,0),rgba(216,163,61,.55) 12%,
+    rgba(255,233,168,.75) 50%,rgba(216,163,61,.55) 88%,rgba(216,163,61,0));
+  box-shadow:0 0 14px rgba(255,190,60,.35)}
+.pillar.l{left:0;border-radius:0 8px 8px 0}
+.pillar.r{right:0;border-radius:8px 0 0 8px}
+
+/* ================= 頂部資源列 ================= */
+#top{position:absolute;top:0;left:0;right:0;z-index:24;padding:12px 14px 0;opacity:0;
+  transition:opacity .5s ease}
+#top.on{opacity:1}
+#resRow{display:flex;gap:8px;align-items:stretch}
+.res{flex:1;display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:13px;
+  background:var(--panel);border:2px solid #a3762c;
+  box-shadow:0 0 0 1px rgba(255,230,170,.16) inset,0 6px 16px rgba(0,0,0,.65)}
+.res .ic{flex:0 0 42px;width:42px;height:42px;border-radius:10px;
+  background-size:contain;background-position:center;background-repeat:no-repeat;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.85))}
+#resWood .ic{background-image:var(--icWood)}
+#resIron .ic{background-image:var(--icIron)}
+#resTroop .ic{background-image:var(--icTroop)}
+.res .col{flex:1;min-width:0}
+.res b{display:block;font-size:29px;font-weight:900;line-height:1.05;color:var(--goldL);
+  font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #6b3d06}
+.res i{display:block;font-style:normal;font-size:16px;font-weight:700;color:#8ee08a;
+  white-space:nowrap;text-shadow:0 1px 3px #000}
+.res.up b{animation:resup .35s ease}
+@keyframes resup{0%{transform:scale(1)}40%{transform:scale(1.15);color:#fff8dd}100%{transform:scale(1)}}
+.res.lack{animation:lackf .5s ease 2}
+@keyframes lackf{0%,100%{border-color:#a3762c}
+  50%{border-color:#ff5a3c;box-shadow:0 0 20px rgba(255,70,40,.85)}}
+
+#phaseRow{display:flex;align-items:center;gap:9px;margin:8px 2px 5px}
+#phaseTag{font-size:17px;font-weight:900;color:#1a0f04;letter-spacing:2px;padding:2px 10px;
+  border-radius:6px;background:linear-gradient(180deg,#ffd980,#c98a15);box-shadow:0 2px 6px rgba(0,0,0,.6)}
+#phaseTxt{flex:1;font-size:21px;font-weight:900;color:#f3e5c6;text-shadow:0 2px 5px rgba(0,0,0,.9);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phaseNum{font-size:21px;font-weight:900;color:var(--goldL);font-variant-numeric:tabular-nums}
+#pbar{height:14px;border-radius:9px;background:rgba(0,0,0,.74);border:2px solid #a37b2c;
+  overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+#pfill{height:100%;width:0%;border-radius:7px;transition:width .5s ease;
+  background:linear-gradient(90deg,#ffb63c,#ffe9a8 60%,#fff8dd);
+  box-shadow:0 0 16px rgba(255,190,70,.9)}
+#logoTop{position:absolute;top:188px;left:16px;width:142px;z-index:20;opacity:.8;
+  filter:drop-shadow(0 4px 12px rgba(0,0,0,.95))}
+
+/* ================= 右側圓形功能鈕（仿遊戲側邊列）================= */
+#side{position:absolute;right:12px;top:206px;z-index:23;display:flex;flex-direction:column;gap:12px;
+  opacity:0;transition:opacity .5s ease}
+#side.on{opacity:1}
+.sbtn{width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);cursor:pointer;
+  background:radial-gradient(circle at 36% 28%,rgba(58,40,18,.96),rgba(14,10,5,.97));
+  box-shadow:0 0 0 1px rgba(255,230,170,.2) inset,0 6px 14px rgba(0,0,0,.7);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit}
+.sbtn .si{width:40px;height:40px;background-size:contain;background-position:center;
+  background-repeat:no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.9))}
+#sbCounsel .si{background-image:var(--icPlan)}
+#sbGeneral .si{background-image:var(--icGeneral)}
+#sbBenefit .si{background-image:var(--icGift)}
+.sbtn .sl{margin-top:2px;font-size:14px;font-weight:700;color:#c9ad7c;letter-spacing:1px}
+.sbtn.hot{border-color:#ffd980;animation:sglow 1.5s ease-in-out infinite}
+@keyframes sglow{0%,100%{box-shadow:0 0 0 1px rgba(255,230,170,.2) inset,0 6px 14px rgba(0,0,0,.7),0 0 12px rgba(255,190,60,.4)}
+  50%{box-shadow:0 0 0 1px rgba(255,230,170,.2) inset,0 6px 14px rgba(0,0,0,.7),0 0 30px rgba(255,190,60,.95)}}
+.sbtn .sdot{position:absolute;margin:-26px 0 0 26px;width:17px;height:17px;border-radius:50%;
+  display:none;border:2px solid #fff;background:radial-gradient(circle at 34% 28%,#ff9c8c,#e81c1c 58%,#8c0a0a);
+  box-shadow:0 0 10px rgba(255,50,50,.95);animation:dotp 1.05s ease-in-out infinite}
+.sbtn.hot .sdot{display:block}
+@keyframes dotp{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+/* ================= 底部導覽 ================= */
+#nav{position:absolute;left:0;right:0;bottom:0;height:96px;z-index:25;display:flex;opacity:0;
+  background:linear-gradient(180deg,rgba(14,10,6,.9),rgba(6,4,3,.98));
+  border-top:2px solid rgba(216,163,61,.6);transition:opacity .5s ease}
+#nav.on{opacity:1}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  cursor:pointer;position:relative;font-family:inherit;background:none;border:none}
+.nb .ni{width:48px;height:48px;background-size:contain;background-position:center;
+  background-repeat:no-repeat;filter:grayscale(.55) brightness(.72) drop-shadow(0 2px 4px rgba(0,0,0,.9));
+  transition:filter .3s ease}
+#nb0 .ni{background-image:var(--icCity)}
+#nb1 .ni{background-image:var(--icGeneral)}
+#nb2 .ni{background-image:var(--icPlan)}
+#nb3 .ni{background-image:var(--icArmy)}
+#nb4 .ni{background-image:var(--icWorld)}
+.nb .nl{font-size:18px;font-weight:900;color:#a8937a;letter-spacing:1px}
+.nb.act .ni{filter:none drop-shadow(0 0 12px rgba(255,190,60,.9));
+  filter:drop-shadow(0 0 12px rgba(255,190,60,.9)) drop-shadow(0 2px 4px rgba(0,0,0,.9))}
+.nb.act .nl{color:var(--goldL)}
+.nb.act::before{content:"";position:absolute;top:-2px;left:22%;right:22%;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#ffe9a8,transparent)}
+.nb .ndot{position:absolute;top:12px;right:26%;width:15px;height:15px;border-radius:50%;display:none;
+  border:2px solid #fff;background:radial-gradient(circle at 34% 28%,#ff9c8c,#e81c1c 58%,#8c0a0a);
+  box-shadow:0 0 9px rgba(255,50,50,.95);animation:dotp 1.05s ease-in-out infinite}
+.nb.tip .ndot{display:block}
+
+/* ================= 建築工地 ================= */
+.spot{position:absolute;width:126px;height:126px;margin:-63px 0 0 -63px;z-index:16;cursor:pointer}
+.spot.done{pointer-events:none;animation:spotout .5s ease forwards}
+@keyframes spotout{to{opacity:0;transform:scale(1.5)}}
+/* 工地＝方形牌位（靜態、標示位置）；採集節點＝圓形漣漪（限時撿取）。
+   刻意用不同形狀語言，讓玩家一眼分辨「蓋」和「撿」 */
+.spot .ring{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;
+  border-radius:16px;border:3px solid rgba(216,163,61,.85);
+  background:linear-gradient(180deg,rgba(26,19,9,.72),rgba(10,7,4,.8));
+  box-shadow:0 0 0 1px rgba(255,230,170,.18) inset,0 6px 16px rgba(0,0,0,.7)}
+.spot .ring:nth-child(2){width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:19px;
+  border:2px solid rgba(216,163,61,.35);background:none;box-shadow:none}
+.spot.rdy .ring:first-child{border-color:#ffd980;
+  box-shadow:0 0 0 1px rgba(255,240,190,.3) inset,0 6px 16px rgba(0,0,0,.7),0 0 20px rgba(255,190,60,.65);
+  animation:plaq 1.5s ease-in-out infinite}
+@keyframes plaq{0%,100%{box-shadow:0 0 0 1px rgba(255,240,190,.3) inset,0 6px 16px rgba(0,0,0,.7),0 0 14px rgba(255,190,60,.45)}
+  50%{box-shadow:0 0 0 1px rgba(255,240,190,.3) inset,0 6px 16px rgba(0,0,0,.7),0 0 32px rgba(255,190,60,.95)}}
+.spot .core{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;
+  background:var(--icBuild) center/contain no-repeat;
+  filter:drop-shadow(0 0 14px rgba(255,200,80,.95)) drop-shadow(0 3px 6px rgba(0,0,0,.8))}
+.spot .nm{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;
+  margin-top:1px;font-size:21px;font-weight:900;color:#fff;letter-spacing:2px;
+  text-shadow:0 0 4px #000,0 2px 6px #000}
+.spot .cost{position:absolute;left:50%;top:calc(100% + 26px);transform:translateX(-50%);
+  display:flex;gap:4px;white-space:nowrap}
+.spot .cost em{font-style:normal;font-size:16px;font-weight:900;padding:1px 6px;border-radius:6px;
+  background:rgba(8,6,4,.85);border:1px solid rgba(255,214,110,.5);color:var(--goldL);
+  text-shadow:0 1px 3px #000}
+.spot .cost em.no{color:#ff9d8b;border-color:rgba(255,90,60,.75)}
+.spot.poor{opacity:.6}
+.spot.poor .ring{animation:none;opacity:.5}
+.spot.poor .core{filter:grayscale(.65) brightness(.72)}
+.spot.rdy .core{animation:corerdy 1.1s ease-in-out infinite}
+@keyframes corerdy{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.spot .dot{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;display:none;
+  border:2px solid #fff;background:radial-gradient(circle at 34% 28%,#ff9c8c,#e81c1c 58%,#8c0a0a);
+  box-shadow:0 0 10px rgba(255,50,50,.95);animation:dotp 1.05s ease-in-out infinite}
+.spot.rdy .dot{display:block}
+.spot.hit .core{animation:corehit .22s ease}
+@keyframes corehit{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+
+/* 採集節點 */
+.node{position:absolute;width:86px;height:86px;margin:-43px 0 0 -43px;z-index:17;cursor:pointer;
+  animation:nodein .42s cubic-bezier(.2,1.9,.35,1)}
+/* 本體圖示：持續彈跳 + 光暈呼吸，遠看就知道能點 */
+.node .body{position:absolute;inset:0;background-size:contain;background-position:center;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 0 18px rgba(255,214,120,.95)) drop-shadow(0 4px 8px rgba(0,0,0,.9));
+  animation:nodeb 1.05s ease-in-out infinite}
+/* 一圈圈往外擴的點擊漣漪（和開場點擊引導同一套語言）*/
+.node .rp{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;
+  border-radius:50%;border:4px solid rgba(255,224,140,.95);pointer-events:none;
+  box-shadow:0 0 20px rgba(255,190,60,.8);animation:nodering 1.25s ease-out infinite}
+.node .rp:nth-child(2){animation-delay:.42s}
+.node .rp:nth-child(3){animation-delay:.84s}
+@keyframes nodering{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.5);opacity:0}}
+/* 倒數環：時間快到會縮小，製造「快點我」的急迫感 */
+.node .tm{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;
+  border-radius:50%;border:3px solid rgba(255,255,255,.5);pointer-events:none;
+  animation:nodetm 5.2s linear forwards}
+@keyframes nodetm{0%{transform:scale(1);opacity:.55;border-color:rgba(255,255,255,.5)}
+  70%{opacity:.5}88%{border-color:rgba(255,90,60,.95);opacity:.95}
+  100%{transform:scale(.62);opacity:0;border-color:rgba(255,60,40,1)}}
+/* 獎勵標籤：先讓人看到能拿什麼再點 */
+.node .lbl{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:6px;
+  white-space:nowrap;padding:2px 11px;border-radius:11px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(30,20,8,.95),rgba(10,7,3,.96));
+  border:2px solid #ffd980;font-size:19px;font-weight:900;color:#ffe9a8;
+  text-shadow:0 1px 3px #000;box-shadow:0 0 14px rgba(255,190,60,.6);
+  animation:lblb 1.05s ease-in-out infinite}
+@keyframes lblb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+/* 第一顆節點多給一隻手指教學 */
+.node .hand{position:absolute;left:56%;top:52%;width:56px;pointer-events:none;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.9));animation:handtap 1s ease-in-out infinite}
+@keyframes handtap{0%,100%{transform:translate(0,0) scale(1)}45%{transform:translate(-7px,-16px) scale(.9)}}
+.node::before{content:"";position:absolute;left:50%;top:50%;width:130px;height:130px;
+  margin:-65px 0 0 -65px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,120,.5),rgba(255,180,60,0) 72%);
+  animation:nglow 1.05s ease-in-out infinite}
+@keyframes nglow{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes nodein{0%{opacity:0;transform:scale(.25) rotate(-14deg)}
+  60%{opacity:1;transform:scale(1.14) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes nodeb{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-11px) scale(1.05)}}
+.node.w .body{background-image:var(--icWood)}
+.node.i .body{background-image:var(--icIron)}
+.node.t .body{background-image:var(--icTroop)}
+.node.gone{pointer-events:none;animation:nodeout .35s ease forwards}
+@keyframes nodeout{to{opacity:0;transform:scale(1.7)}}
+
+/* 特效 */
+.rep{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;z-index:18;
+  pointer-events:none;border:8px solid rgba(255,220,140,.95);
+  box-shadow:0 0 46px rgba(255,190,60,.95);animation:repw .8s ease-out forwards}
+@keyframes repw{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(7)}}
+.mote{position:absolute;width:11px;height:11px;border-radius:50%;z-index:18;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fffbe6,#ffc63c 60%,rgba(224,138,16,0));
+  box-shadow:0 0 14px rgba(255,200,80,.95)}
+.float{position:absolute;z-index:34;font-size:31px;font-weight:900;color:#ffe27a;white-space:nowrap;
+  text-shadow:0 2px 0 #6b3d06,0 0 14px rgba(255,190,60,.85);pointer-events:none;
+  animation:fly 1.05s ease-out forwards}
+.float.w{color:#e8c98d}.float.i{color:#dfe8ef}.float.t{color:#ffb0a0}
+.float.no{color:#ff8f7a;text-shadow:0 2px 0 #5a0f0f,0 0 14px rgba(255,80,60,.85)}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,0) scale(.7)}
+  18%{opacity:1;transform:translate(-50%,-22px) scale(1.12)}
+  100%{opacity:0;transform:translate(-50%,-130px) scale(1)}}
+
+/* ================= 名將卡（仿名將錄金框）================= */
+#lineup{position:absolute;left:0;right:0;bottom:106px;height:212px;z-index:19;
+  display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.slot{position:relative;width:214px;height:212px}
+.card{position:absolute;inset:0;border-radius:12px;overflow:hidden;opacity:.34;
+  background:linear-gradient(180deg,rgba(24,18,10,.92),rgba(10,7,4,.94));
+  border:3px solid #6b5124;transition:opacity .45s ease,border-color .5s ease,box-shadow .5s ease}
+.slot.in .card{opacity:1;border-color:var(--gold);
+  box-shadow:0 0 0 1px rgba(255,230,170,.25) inset,0 8px 20px rgba(0,0,0,.75)}
+.slot.lit .card{border-color:#ffe08a;box-shadow:0 0 0 1px rgba(255,240,190,.35) inset,
+  0 8px 20px rgba(0,0,0,.75),0 0 26px rgba(255,190,60,.6)}
+.card img{position:absolute;left:50%;top:-6px;width:206px;transform:translateX(-50%);
+  filter:brightness(.3) grayscale(1) contrast(.85);transition:filter .55s ease}
+.slot.lit .card img{filter:none}
+.card .stars{position:absolute;top:5px;left:7px;font-size:16px;color:#ffd166;letter-spacing:1px;
+  text-shadow:0 1px 3px #000;opacity:0;transition:opacity .4s ease .25s}
+.slot.in .card .stars{opacity:1}
+.card .np{position:absolute;left:0;right:0;bottom:0;padding:5px 8px 6px;text-align:center;
+  background:linear-gradient(180deg,rgba(10,7,4,0),rgba(10,7,4,.92) 42%)}
+.card .np .n1{font-size:23px;font-weight:900;color:var(--goldL);letter-spacing:3px;
+  text-shadow:0 2px 0 #4a2205}
+.card .np .n2{margin-top:2px;font-size:16px;font-weight:900;color:#8ee08a;opacity:0;
+  transition:opacity .4s ease .45s}
+.slot.in .card .np .n2{opacity:1}
+.slot .lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;
+  font-weight:900;color:#8a7c66;letter-spacing:3px;text-shadow:0 2px 5px #000;transition:opacity .3s}
+.slot.in .lock{opacity:0}
+.slot .flash{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:12px;
+  background:radial-gradient(closest-side,rgba(255,245,205,.95),rgba(255,190,60,0) 72%)}
+.slot.pop .flash{animation:sflash .75s ease-out}
+@keyframes sflash{0%{opacity:0;transform:scale(.4)}22%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.35)}}
+
+/* ================= 對話 / 橫幅 ================= */
+#speech{position:absolute;left:18px;right:18px;bottom:330px;z-index:21;padding:10px 18px;
+  border-radius:14px;opacity:0;background:var(--panel);border:2px solid #c99a3c;
+  box-shadow:0 0 0 1px rgba(255,230,170,.2) inset,0 10px 26px rgba(0,0,0,.72);
+  transition:opacity .35s ease}
+#speech.on{opacity:1;animation:spin2 .4s ease}
+@keyframes spin2{from{transform:translateY(10px)}to{transform:none}}
+#speech .who{font-size:21px;font-weight:900;color:#ffd166;letter-spacing:3px;margin-right:9px}
+#speech .what{font-size:24px;font-weight:700;color:#f3e5c6}
+
+#banner{position:absolute;left:0;right:0;top:38%;z-index:47;text-align:center;pointer-events:none;opacity:0}
+#banner.go{animation:bb 2s ease-out}
+@keyframes bb{0%{opacity:0;transform:scale(.65)}14%{opacity:1;transform:scale(1)}
+  72%{opacity:1}100%{opacity:0;transform:scale(1.06)}}
+#banner .n1{font-size:62px;font-weight:900;color:var(--goldL);letter-spacing:6px;
+  text-shadow:0 5px 0 #7a2b06,0 0 44px rgba(255,180,50,.95)}
+#banner .n2{margin-top:10px;font-size:34px;font-weight:900;color:#8ee08a;letter-spacing:2px;
+  text-shadow:0 3px 0 #0d3d0d,0 0 24px rgba(90,220,110,.75)}
+
+/* ================= 出謀劃策 ================= */
+#counsel{position:absolute;inset:0;z-index:50;display:none;background:rgba(5,4,3,.8)}
+#counsel.on{display:flex;align-items:center;justify-content:center}
+#cpanel{width:660px;border-radius:20px;overflow:hidden;background:var(--panel);
+  border:3px solid var(--gold);box-shadow:0 0 0 1px rgba(255,230,170,.28) inset,0 22px 54px rgba(0,0,0,.85);
+  animation:pop .38s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{opacity:0;transform:scale(.78)}100%{opacity:1;transform:scale(1)}}
+#chead{display:flex;align-items:center;gap:10px;padding:12px 20px;
+  background:linear-gradient(180deg,rgba(122,43,6,.95),rgba(60,18,4,.95));
+  border-bottom:2px solid rgba(216,163,61,.7)}
+#chead .ct{font-size:29px;font-weight:900;color:var(--goldL);letter-spacing:5px;
+  text-shadow:0 2px 0 #4a1a04}
+#chead .cn{margin-left:auto;font-size:20px;font-weight:900;color:#e9c07a}
+#cbody{display:flex;gap:14px;padding:18px 20px 6px}
+#cface{flex:0 0 168px;height:168px;border-radius:12px;overflow:hidden;position:relative;
+  border:2px solid #a3762c;background:linear-gradient(180deg,rgba(20,15,8,.9),rgba(8,6,3,.95))}
+#cface img{position:absolute;left:50%;top:-8px;width:176px;transform:translateX(-50%)}
+#cface .cfn{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:3px 0 4px;
+  font-size:19px;font-weight:900;color:var(--goldL);
+  background:linear-gradient(180deg,rgba(8,6,3,0),rgba(8,6,3,.92) 45%)}
+#ctext{flex:1;font-size:25px;line-height:1.5;color:#f3e5c6;text-shadow:0 2px 5px rgba(0,0,0,.9)}
+#ctext .q{display:block;margin-top:8px;font-size:21px;color:#e9c07a}
+#copts{padding:6px 20px 20px;display:flex;flex-direction:column;gap:11px}
+.copt{width:100%;padding:15px 18px;border-radius:14px;text-align:left;cursor:pointer;
+  font-family:inherit;font-size:26px;font-weight:900;color:#4a2205;letter-spacing:1px;
+  background:linear-gradient(180deg,#ffe9a8 0%,#f5c33c 30%,#d98f1c 70%,#a35c07 100%);
+  border:none;box-shadow:0 0 0 2px #7a4a0c,0 7px 0 #5b2f05,0 12px 22px rgba(0,0,0,.6);
+  text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.copt:active{transform:translateY(5px);box-shadow:0 0 0 2px #7a4a0c,0 2px 0 #5b2f05}
+.copt small{display:block;margin-top:3px;font-size:19px;font-weight:700;color:#6b3a08}
+#cres{padding:0 20px 20px;display:none}
+#cres.on{display:block;animation:pop .35s ease}
+#cres .rv{font-size:40px;font-weight:900;letter-spacing:6px;text-align:center}
+#cres.good .rv{color:var(--goldL);text-shadow:0 4px 0 #7a3c06,0 0 30px rgba(255,190,60,.8)}
+#cres.bad .rv{color:#c9c2bb;text-shadow:0 4px 0 #2b2622}
+#cres .rc{margin-top:8px;font-size:23px;font-weight:700;color:#f3e5c6;text-align:center;line-height:1.45}
+#cres .rr{margin-top:12px;font-size:27px;font-weight:900;color:#8ee08a;text-align:center}
+#cres .rby{margin-top:8px;font-size:20px;font-weight:900;color:#e9c07a;text-align:right;
+  padding-right:6px;letter-spacing:2px}
+#cres .rg{margin-top:10px;font-size:20px;font-weight:700;color:#c9b58e;text-align:center;
+  animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ================= 點兵出征 ================= */
+#march{position:absolute;left:18px;right:18px;bottom:330px;height:106px;z-index:22;display:none;
+  border:none;border-radius:20px;font-family:inherit;cursor:pointer;overflow:hidden;
+  background:linear-gradient(180deg,#ffe9a8 0%,#f5c33c 26%,#d98f1c 62%,#a35c07 100%);
+  box-shadow:0 0 0 3px #7a4a0c,0 10px 0 #5b2f05,0 18px 32px rgba(0,0,0,.7),0 0 40px rgba(255,170,40,.5)}
+#march.on{display:block;animation:mup .45s cubic-bezier(.2,1.4,.4,1),breathe 1.7s ease-in-out infinite .45s}
+@keyframes mup{from{opacity:0;transform:translateY(24px)}to{opacity:1}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.024)}}
+#march:active{transform:translateY(7px)}
+#march .t{display:block;font-size:44px;font-weight:900;color:#4a2205;letter-spacing:9px;
+  text-shadow:0 2px 0 rgba(255,255,255,.45)}
+#march .s{display:block;font-size:20px;font-weight:900;color:#6b3a08;margin-top:1px}
+#march.poor{filter:grayscale(.55) brightness(.82);animation:none}
+#march::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:sheen 2.6s ease-in-out infinite}
+@keyframes sheen{0%{left:-60%}55%{left:120%}100%{left:120%}}
+
+/* ================= 開場鉤子 ================= */
+#hook{position:absolute;inset:0;z-index:55;cursor:pointer}
+#hook.off{display:none}
+#hook.fade{animation:hookout .7s ease forwards}
+@keyframes hookout{to{opacity:0}}
+#sil{position:absolute;left:50%;bottom:250px;width:660px;transform:translateX(-50%);
+  filter:brightness(0) drop-shadow(0 0 26px rgba(255,190,60,.55));animation:silin 1.4s ease}
+@keyframes silin{from{opacity:0;transform:translateX(-50%) scale(1.06)}to{opacity:1}}
+#rim{position:absolute;left:50%;bottom:250px;width:660px;transform:translateX(-50%);
+  mix-blend-mode:screen;opacity:.3;
+  filter:brightness(1.9) saturate(0) sepia(1) hue-rotate(-12deg) drop-shadow(0 0 20px rgba(255,190,60,.8));
+  animation:rimsweep 3.2s ease-in-out infinite}
+@keyframes rimsweep{0%,100%{opacity:.16}50%{opacity:.42}}
+#hookTxt{position:absolute;left:0;right:0;top:150px;text-align:center;z-index:2}
+#hookTxt .l1{font-size:50px;font-weight:900;color:#fff;letter-spacing:5px;line-height:1.42;
+  text-shadow:0 3px 0 rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.95);animation:l1in 1.1s ease .25s both}
+#hookTxt .l1 b{color:#ffd166;text-shadow:0 3px 0 rgba(90,40,4,.9),0 0 34px rgba(255,180,50,.9)}
+@keyframes l1in{from{opacity:0;transform:translateY(-16px)}to{opacity:1}}
+#hookTxt .l2{margin-top:26px;font-size:28px;font-weight:700;color:#e9d5a8;letter-spacing:3px;
+  text-shadow:0 2px 8px #000;animation:l1in 1s ease 1.5s both}
+#hookGo{position:absolute;left:0;right:0;bottom:120px;text-align:center;z-index:2;
+  font-size:31px;font-weight:900;color:var(--goldL);letter-spacing:4px;
+  text-shadow:0 3px 0 #7a3c06,0 0 24px rgba(255,190,60,.9);
+  animation:blink 1.3s ease-in-out infinite 1.8s both}
+
+#flash{position:absolute;inset:0;z-index:46;pointer-events:none;opacity:0;background:
+  radial-gradient(58% 42% at 50% 46%,rgba(255,247,214,.98) 0%,rgba(255,206,86,.9) 24%,rgba(255,120,0,0) 76%)}
+#flash.go{animation:fl 1s ease-out}
+@keyframes fl{0%{opacity:0;transform:scale(.6)}13%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.2)}}
+
+/* ================= 結束卡 ================= */
+#end{position:absolute;inset:0;z-index:60;display:none;cursor:pointer;padding:0 44px;
+  background:linear-gradient(180deg,rgba(8,5,3,.9),rgba(8,5,3,.97));
+  flex-direction:column;align-items:center;justify-content:center}
+#end.on{display:flex;animation:fadein .6s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#end .logo{width:440px;filter:drop-shadow(0 10px 26px rgba(0,0,0,.85));
+  animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+#end .kw{margin-top:20px;font-size:38px;font-weight:900;color:#fff;letter-spacing:3px;
+  line-height:1.45;text-align:center;text-shadow:0 3px 10px #000}
+#end .kw b{color:#ffd166;text-shadow:0 3px 0 #7a3c06,0 0 30px rgba(255,180,50,.8)}
+#end .hl{margin-top:14px;font-size:40px;font-weight:900;color:var(--goldL);letter-spacing:3px;
+  text-shadow:0 4px 0 #7a3c06,0 0 32px rgba(255,190,60,.6)}
+#gifts{margin-top:16px;display:flex;gap:10px}
+.gift{flex:1;padding:10px 4px;border-radius:13px;text-align:center;background:var(--panel);
+  border:2px solid #c99a3c;box-shadow:0 0 0 1px rgba(255,230,170,.16) inset}
+.gift .g1{font-size:23px;font-weight:900;color:var(--goldL)}
+.gift .g2{margin-top:2px;font-size:16px;font-weight:700;color:#8ee08a}
+#cta{margin-top:24px;width:100%;height:118px;border:none;border-radius:22px;font-family:inherit;
+  background:linear-gradient(180deg,#ffe9a8 0%,#f5c33c 26%,#d98f1c 62%,#a35c07 100%);
+  box-shadow:0 0 0 3px #7a4a0c,0 12px 0 #5b2f05,0 20px 40px rgba(0,0,0,.7),0 0 50px rgba(255,170,40,.5);
+  font-size:48px;font-weight:900;color:#4a2205;letter-spacing:8px;cursor:pointer;
+  text-shadow:0 2px 0 rgba(255,255,255,.45);animation:breathe 1.5s ease-in-out infinite}
+#badges{margin-top:20px;display:flex;gap:20px;justify-content:center}
+#badges img{height:66px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7))}
+#end .fine{margin-top:16px;font-size:17px;color:#9a8a72}
+
+/* 提示吐司 */
+#toast{position:absolute;left:50%;bottom:220px;transform:translateX(-50%);z-index:52;
+  padding:9px 22px;border-radius:22px;opacity:0;pointer-events:none;white-space:nowrap;
+  background:rgba(8,6,4,.9);border:2px solid var(--gold);
+  font-size:22px;font-weight:900;color:var(--goldL);text-shadow:0 2px 5px #000}
+#toast.on{animation:tst 1.6s ease}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,12px)}
+  16%{opacity:1;transform:translate(-50%,0)}76%{opacity:1}100%{opacity:0}}
+#stage{top:calc(50% + 23px)}#portfolio-tools{position:fixed;z-index:999;left:6px;top:6px;display:flex;gap:7px;align-items:center;padding:6px 9px;color:#e7ebdd;background:rgba(14,37,52,.95);font:600 12px system-ui,sans-serif;border:1px solid #8ea69b;border-radius:6px}#portfolio-tools a{color:#eff9f2;text-decoration:none}#portfolio-tools span{color:#aff1cb}#portfolio-tools button{font:inherit;color:#fff;background:#36685f;border:0;border-radius:3px;padding:4px;cursor:pointer}</style>
+</head>
+<body><div id="portfolio-tools"><a href="../games.html#kingdoms">← 作品集</a><span>匿名玩法展示</span><button onclick="location.reload()">重新開始</button></div>
+<div id="ASSETS" hidden
+  data-guan="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22610%22%20viewBox%3D%220%200%20440%20610%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23285e4f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2831%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M220.0%2035%20L395%20125%20V366.0%20Q360.79999999999995%20524.6%20220.0%20575%20Q79.2%20524.6%2045%20366.0%20V125Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23d2b778%22%20stroke-width%3D%2212%22/%3E%3Cpath%20d%3D%22M220.0%2095L340%20155V335.5Q352.0%20457.5%20220.0%20500Q88.0%20457.5%20100%20335.5V155Z%22%20fill%3D%22none%22%20stroke%3D%22%23f1d79b%22%20opacity%3D%22.6%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2296.8%22%3E%E9%97%9C%3C/text%3E%3C/svg%3E" data-zhuge="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22610%22%20viewBox%3D%220%200%20440%20610%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23496e83%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2831%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M220.0%2035%20L395%20125%20V366.0%20Q360.79999999999995%20524.6%20220.0%20575%20Q79.2%20524.6%2045%20366.0%20V125Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23d2b778%22%20stroke-width%3D%2212%22/%3E%3Cpath%20d%3D%22M220.0%2095L340%20155V335.5Q352.0%20457.5%20220.0%20500Q88.0%20457.5%20100%20335.5V155Z%22%20fill%3D%22none%22%20stroke%3D%22%23f1d79b%22%20opacity%3D%22.6%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2296.8%22%3E%E8%AB%B8%3C/text%3E%3C/svg%3E" data-huang="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22440%22%20height%3D%22610%22%20viewBox%3D%220%200%20440%20610%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23926940%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2831%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M220.0%2035%20L395%20125%20V366.0%20Q360.79999999999995%20524.6%20220.0%20575%20Q79.2%20524.6%2045%20366.0%20V125Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23d2b778%22%20stroke-width%3D%2212%22/%3E%3Cpath%20d%3D%22M220.0%2095L340%20155V335.5Q352.0%20457.5%20220.0%20500Q88.0%20457.5%20100%20335.5V155Z%22%20fill%3D%22none%22%20stroke%3D%22%23f1d79b%22%20opacity%3D%22.6%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2296.8%22%3E%E7%9A%87%3C/text%3E%3C/svg%3E"
+  data-logo="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22460%22%20height%3D%22130%22%20viewBox%3D%220%200%20460%20130%22%3E%3Crect%20width%3D%22460%22%20height%3D%22130%22%20rx%3D%2212%22%20fill%3D%22%23183e42%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%225%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2244%22%3E%E5%9F%8E%E9%8E%AE%E9%87%8D%E5%BB%BA%3C/text%3E%3C/svg%3E" data-ios="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%2270%22%20viewBox%3D%220%200%20130%2070%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22122%22%20height%3D%2262%22%20rx%3D%2214.0%22%20fill%3D%22%23276b68%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2225.9%22%3E%E9%87%8D%E7%8E%A9%3C/text%3E%3C/svg%3E" data-gp="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22130%22%20height%3D%2270%22%20viewBox%3D%220%200%20130%2070%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22122%22%20height%3D%2262%22%20rx%3D%2214.0%22%20fill%3D%22%23276b68%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2225.9%22%3E%E5%B1%95%E7%A4%BA%3C/text%3E%3C/svg%3E"></div>
+
+<div id="stage">
+  <div id="cityFull"></div>
+  <div id="patches"></div>
+  <div id="cityRuin"></div>
+  <div id="dust"></div>
+  <div id="vig"></div>
+  <div class="pillar l"></div><div class="pillar r"></div>
+
+  <div id="top">
+    <div id="resRow">
+      <div class="res" id="resWood"><span class="ic"></span>
+        <span class="col"><b id="nWood">0</b><i id="rWood">+3 / 秒</i></span></div>
+      <div class="res" id="resIron"><span class="ic"></span>
+        <span class="col"><b id="nIron">0</b><i id="rIron">+2 / 秒</i></span></div>
+      <div class="res" id="resTroop"><span class="ic"></span>
+        <span class="col"><b id="nTroop">0</b><i id="rTroop">+2 / 秒</i></span></div>
+    </div>
+    <div id="phaseRow">
+      <span id="phaseTag">營建</span>
+      <span id="phaseTxt">築城屯糧，迎回老將</span>
+      <span id="phaseNum">0 / 6</span>
+    </div>
+    <div id="pbar"><div id="pfill"></div></div>
+  </div>
+  <img id="logoTop" data-a="logo" alt="玩法展示">
+
+  <div id="side">
+    <button class="sbtn" id="sbCounsel"><span class="sdot"></span>
+      <span class="si"></span><span class="sl">軍師</span></button>
+    <button class="sbtn" id="sbGeneral"><span class="sdot"></span>
+      <span class="si"></span><span class="sl">名將</span></button>
+    <button class="sbtn" id="sbBenefit"><span class="sdot"></span>
+      <span class="si"></span><span class="sl">福利</span></button>
+  </div>
+
+  <div id="spots"></div>
+  <div id="nodes"></div>
+
+  <div id="speech"><span class="who" id="spWho">關 羽</span><span class="what" id="spWhat"></span></div>
+
+  <button id="march"><span class="t">點兵出征</span><span class="s" id="marchSub">需 兵力 600</span></button>
+
+  <div id="lineup">
+    <div class="slot" id="slot0"><div class="flash"></div>
+      <div class="card"><img data-a="guan" alt="關羽"><span class="stars">★★★★★</span>
+        <div class="np"><div class="n1">關 羽</div><div class="n2">兵力產出 ×1.5</div></div></div>
+      <div class="lock">未 歸 隊</div></div>
+    <div class="slot" id="slot1"><div class="flash"></div>
+      <div class="card"><img data-a="zhuge" alt="諸葛亮"><span class="stars">★★★★★</span>
+        <div class="np"><div class="n1">諸葛亮</div><div class="n2">木鐵產出 ×1.4</div></div></div>
+      <div class="lock">未 歸 隊</div></div>
+    <div class="slot" id="slot2"><div class="flash"></div>
+      <div class="card"><img data-a="huang" alt="皇甫嵩"><span class="stars">★★★★☆</span>
+        <div class="np"><div class="n1">皇甫嵩</div><div class="n2">全產出 ×1.3</div></div></div>
+      <div class="lock">未 歸 隊</div></div>
+  </div>
+
+  <div id="nav">
+    <button class="nb act" id="nb0"><span class="ndot"></span><span class="ni"></span><span class="nl">內城</span></button>
+    <button class="nb" id="nb1"><span class="ndot"></span><span class="ni"></span><span class="nl">名將</span></button>
+    <button class="nb" id="nb2"><span class="ndot"></span><span class="ni"></span><span class="nl">謀略</span></button>
+    <button class="nb" id="nb3"><span class="ndot"></span><span class="ni"></span><span class="nl">軍務</span></button>
+    <button class="nb" id="nb4"><span class="ndot"></span><span class="ni"></span><span class="nl">世界</span></button>
+  </div>
+
+  <div id="banner"><div class="n1" id="bn1">關羽歸隊</div><div class="n2" id="bn2">兵力產出 ×1.5</div></div>
+  <div id="flash"></div>
+  <div id="toast"></div>
+
+  <div id="counsel">
+    <div id="cpanel">
+      <div id="chead"><span class="ct" id="chd">軍師諫言</span><span class="cn" id="cnum">第 1 策 / 3</span></div>
+      <div id="cbody">
+        <div id="cface"><img id="cfaceImg" data-a="zhuge" alt=""><div class="cfn" id="cfn">諸葛亮</div></div>
+        <div id="ctext"><span id="cq"></span><span class="q">主公，當如何？</span></div>
+      </div>
+      <div id="copts"></div>
+      <div id="cres">
+        <div class="rv" id="crv">上 策</div>
+        <div class="rc" id="crc"></div>
+        <div class="rr" id="crr"></div>
+        <div class="rby" id="crby"></div>
+        <div class="rg">點擊任意處繼續</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hook">
+    <img id="sil" data-a="guan" alt="">
+    <img id="rim" data-a="guan" alt="">
+    <div id="hookTxt">
+      <div class="l1">主公，<b>九年</b>了。<br>這座城等你來立。</div>
+      <div class="l2">老戰友都在，就等你點兵。</div>
+    </div>
+    <div id="hookGo">點擊，築起你的城 ▸</div>
+  </div>
+
+  <div id="end">
+    <img class="logo" data-a="logo" alt="玩法展示">
+    <div class="kw">老戰友，<br><b>再戰一局</b></div>
+    <div class="hl">完成城鎮重建</div>
+    <div class="tag">城鎮建設與角色歸隊機制已完成</div>
+<button id="cta">再玩一次</button>
+    
+    <div class="fine">匿名機制展示 · 無廣告導轉</div>
+  </div>
+</div>
+
+<script>
+/* ===== 素材指派（同一份 embedded SVG 供多處使用）===== */
+(function(){
+  var A=document.getElementById('ASSETS').dataset, im=document.querySelectorAll('img[data-a]');
+  for(var i=0;i<im.length;i++) im[i].src=A[im[i].dataset.a];
+})();
+
+var STAGE_W=720, STAGE_H=1280, stage=document.getElementById('stage');
+function fit(){ stage.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/STAGE_W,(innerHeight-46)/STAGE_H)+')' }
+addEventListener('resize',fit); addEventListener('orientationchange',fit); fit();
+var $=function(id){return document.getElementById(id)};
+
+/* 作品集展示：只允許重新遊玩，無外部導轉。 */
+function clickThrough(){ location.reload(); }
+
+/* ===== 資源：w 木材 / i 鐵礦 / t 兵力 ===== */
+var HAND='data:image/svg+xml;utf8,'+encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+
+  '<path d="M26 6c3 0 5 2.4 5 5.4V30l4.4-3.6c2.4-2 5.8-1.7 7.7.6l.4.5 6.6 8.6c1.6 2 2.4 4.6 2.4 7.2v5.4'+
+  'c0 5-4 9.3-9 9.3H31c-3.4 0-6.6-1.7-8.5-4.6L11 36.6c-1.6-2.5-.9-5.8 1.6-7.4 2.2-1.4 5-1 6.8.8L21 31.6V11.4'+
+  'C21 8.4 23 6 26 6z" fill="%23fff8e2" stroke="%237a3c06" stroke-width="3" stroke-linejoin="round"/></svg>');
+var R={w:40,i:20,t:20};
+var BASE={w:3,i:2,t:2}, ADD={w:0,i:0,t:0}, MUL={w:1,i:1,t:1};
+var RNAME={w:'木材',i:'鐵礦',t:'兵力'}, RCH={w:'木',i:'鐵',t:'兵'};
+function rate(k){ return (BASE[k]+ADD[k])*MUL[k] }
+function nf(n){ return Math.floor(n).toLocaleString('en-US') }
+function resBox(k){ return $(k==='w'?'resWood':k==='i'?'resIron':'resTroop') }
+
+var BUILDINGS=[
+  {n:'工 坊',  x:560,y:672, cost:{w:60,i:20,t:0},     gain:{w:4,i:0,t:0}},
+  {n:'馬 廄',  x:250,y:650, cost:{w:90,i:50,t:0},     gain:{w:0,i:0,t:3}},
+  {n:'兵 營',  x:528,y:420, cost:{w:140,i:90,t:40},   gain:{w:0,i:0,t:5}},
+  {n:'集賢府', x:168,y:470, cost:{w:200,i:140,t:60},  gain:{w:3,i:3,t:2}},
+  {n:'計謀房', x:390,y:800, cost:{w:280,i:220,t:100}, gain:{w:0,i:6,t:0}},
+  {n:'宮 城',  x:300,y:330, cost:{w:420,i:340,t:180}, gain:{w:5,i:5,t:4}}
+];
+var GENERALS=[
+  {slot:0,name:'關 羽',  line:'主公一聲令下，關某即刻披甲。',   buff:'兵力產出 ×1.5', apply:function(){MUL.t*=1.5}},
+  {slot:1,name:'諸葛亮', line:'亮已備好方略，木鐵自當充盈。',   buff:'木鐵產出 ×1.4', apply:function(){MUL.w*=1.4;MUL.i*=1.4}},
+  {slot:2,name:'皇甫嵩', line:'老夫這把年紀，還能為主公點兵。', buff:'全產出 ×1.3',   apply:function(){MUL.w*=1.3;MUL.i*=1.3;MUL.t*=1.3}}
+];
+
+/* ===== 出謀劃策：三國情境二選一 ===== */
+/* 三道策略各由「剛歸隊的那位」獻策：頭像、標題、語氣都跟著換 */
+var PLANS=[
+  {by:0, key:'guan', who:'關 羽', hd:'關羽獻策',
+   q:'主公，敵軍屯糧於烏巢，營中守備鬆懈。關某願親往一趟。',
+   a:{t:'遣輕騎夜襲，焚其糧草',s:'以寡擊眾，斷其根本',good:true,
+      c:'關某率輕騎入營，糧草一炬，敵軍不戰自亂。',r:{t:150,w:80,i:60}},
+   b:{t:'正面壓上，強攻其營',s:'兵力硬碰，勝負難料',good:false,
+      c:'雖破一營，我軍亦有折損。',r:{t:60,w:20,i:20}}},
+  {by:1, key:'zhuge', who:'諸葛亮', hd:'軍師諫言',
+   q:'主公，江東連日大霧，敵船以鐵索相連。亮已算定風向。',
+   a:{t:'借風勢以火船焚之',s:'順風而攻，一舉功成',good:true,
+      c:'火借風勢，連環船盡焚，此乃天時。',r:{t:180,w:60,i:120}},
+   b:{t:'遣使議和，暫避鋒芒',s:'保全兵力，另尋良機',good:false,
+      c:'雖免一戰，戰機亦隨風而去。',r:{t:70,w:30,i:30}}},
+  {by:2, key:'huang', who:'皇甫嵩', hd:'老將建言',
+   q:'主公，洛陽城高糧足，我軍久攻不下。老夫倒有一策。',
+   a:{t:'圍城斷援，待其自亂',s:'不戰而屈人之兵',good:true,
+      c:'老夫斷其糧道，不出十日，城中自開。',r:{t:220,w:100,i:100}},
+   b:{t:'全軍猛攻，速戰速決',s:'以傷亡換時間',good:false,
+      c:'雖登其城，士卒折損不少。',r:{t:80,w:40,i:40}}}
+];
+var MARCH_COST=600;
+var G={built:0,gen:0,plan:0,taught:0,busy:false,over:false,started:false,phase:'build',marching:false};
+
+/* ===== 工地 ===== */
+BUILDINGS.forEach(function(b,i){
+  var d=document.createElement('div');
+  d.className='spot'; d.style.left=b.x+'px'; d.style.top=b.y+'px'; d.dataset.i=i;
+  var cost='';
+  ['w','i','t'].forEach(function(k){ if(b.cost[k]>0) cost+='<em data-k="'+k+'">'+RCH[k]+b.cost[k]+'</em>' });
+  d.innerHTML='<div class="ring"></div><div class="ring"></div><span class="dot"></span>'+
+    '<div class="core"></div><div class="nm">'+b.n+'</div><div class="cost">'+cost+'</div>';
+  d.addEventListener('pointerdown',function(){ tryBuild(d,i) });
+  $('spots').appendChild(d);
+  var p=document.createElement('div'); p.className='patch'; p.dataset.i=i;
+  p.style.left=(b.x-180)+'px'; p.style.top=(b.y-180)+'px';
+  p.style.backgroundPosition=(-(b.x-180))+'px '+(-(b.y-180))+'px';
+  $('patches').appendChild(p);
+});
+(function(){
+  var d=$('dust');
+  for(var i=0;i<14;i++){
+    var m=document.createElement('i');
+    m.style.left=(4+Math.random()*92)+'%'; m.style.top=(30+Math.random()*60)+'%';
+    m.style.animationDelay=(Math.random()*9)+'s';
+    m.style.animationDuration=(7+Math.random()*6)+'s';
+    d.appendChild(m);
+  }
+})();
+
+/* ===== 開場 ===== */
+function startGame(){
+  if(G.started) return; G.started=true;
+  $('hook').classList.add('fade');
+  setTimeout(function(){ $('hook').classList.add('off') },700);
+  $('top').classList.add('on'); $('side').classList.add('on'); $('nav').classList.add('on');
+  spawnNode(); nodeLoop(); render();
+}
+$('hook').addEventListener('pointerdown',startGame);
+setTimeout(startGame,4200);
+
+/* ===== 資源累積 ===== */
+var last=Date.now();
+setInterval(function(){
+  if(!G.started||G.over) return;
+  var now=Date.now(), dt=(now-last)/1000; last=now;
+  R.w+=rate('w')*dt; R.i+=rate('i')*dt; R.t+=rate('t')*dt;
+  renderNums();
+},100);
+
+/* ===== 採集節點 ===== */
+function nodeLoop(){
+  if(G.over) return;
+  if(G.phase!=='counsel' && $('nodes').children.length<3) spawnNode();
+  setTimeout(nodeLoop,900+Math.random()*700);
+}
+/* UI 禁區：節點的 z-index 低於 HUD/Logo/側邊鈕/底部導覽，生在這些位置會被蓋住而點不到，
+   所以生成時整塊排除。座標為舞台座標（720×1280）。 */
+var UI_BLOCKS=[
+  {x1:0,   y1:0,   x2:720, y2:212},   // 頂部資源列 + 階段列 + 進度條
+  {x1:0,   y1:168, x2:178, y2:292},   // 左上 Logo
+  {x1:608, y1:188, x2:720, y2:472},   // 右側三顆圓鈕
+  {x1:0,   y1:820, x2:720, y2:1280}   // 對話框 / 出征鈕 / 名將列 / 底部導覽
+];
+/* 節點佔位：對 UI 用完整範圍（含上方獎勵標籤與外圈光暈），
+   對工地只用圖示核心——光暈輕微交疊沒關係，重點是不要壓到名稱與成本標。 */
+function nodeBox(x,y){ return {x1:x-66,y1:y-84,x2:x+66,y2:y+66} }
+function nodeCore(x,y){ return {x1:x-48,y1:y-72,x2:x+48,y2:y+48} }
+function hit(a,b){ return !(a.x2<=b.x1||b.x2<=a.x1||a.y2<=b.y1||b.y2<=a.y1) }
+/* 工地的實際佔位：方形牌位 + 下方名稱與成本標兩行 */
+function spotBoxes(b){ return [
+  {x1:b.x-64,y1:b.y-64,x2:b.x+64,y2:b.y+64},      // 牌位
+  {x1:b.x-82,y1:b.y+54,x2:b.x+82,y2:b.y+120}      // 名稱 + 成本標
+] }
+
+/* 兩段式取位：
+   前 40 次同時避開工地牌位與下方的名稱／成本標（最理想）；
+   後 20 次只避開牌位——六個工地的 x 幾乎橫向鋪滿，若標籤也一律避開，
+   右側整片會取不到位置，開場最需要資源時反而不出節點。
+   UI 禁區（HUD／Logo／側邊鈕／底部）在兩段都是硬性排除。 */
+function pickNodePos(){
+  for(var tries=0;tries<60;tries++){
+    var strict = tries<40;
+    var x=96+Math.random()*528, y=282+Math.random()*490, ok=true;
+    var box=nodeBox(x,y), core=nodeCore(x,y);
+    for(var u=0;u<UI_BLOCKS.length;u++){ if(hit(box,UI_BLOCKS[u])){ ok=false; break } }
+    if(ok) for(var i=0;i<BUILDINGS.length&&ok;i++){
+      var d=$('spots').querySelector('.spot[data-i="'+i+'"]');
+      if(d&&d.classList.contains('done')) continue;
+      var sb=spotBoxes(BUILDINGS[i]);
+      var lim=strict?sb.length:1;                 // 寬鬆時只比對牌位
+      for(var m=0;m<lim;m++){ if(hit(core,sb[m])){ ok=false; break } }
+    }
+    if(ok){
+      var ns=$('nodes').children, gap=strict?118:96;
+      for(var j=0;j<ns.length;j++){
+        var nx=parseFloat(ns[j].style.left), ny=parseFloat(ns[j].style.top);
+        if(Math.abs(x-nx)<gap&&Math.abs(y-ny)<gap){ ok=false; break }
+      }
+    }
+    if(ok) return {x:x,y:y};
+  }
+  return null;
+}
+function spawnNode(){
+  var keys=['w','i','t'], k=keys[Math.floor(Math.random()*3)];
+  var pos=pickNodePos(); if(!pos) return;
+  var x=pos.x, y=pos.y;
+  var n=document.createElement('div');
+  n.className='node '+k;
+  n.style.left=x+'px'; n.style.top=y+'px';
+  var amt=Math.round((10+Math.random()*10)*(1+G.built*0.5));
+  var teach = (G.taught<2) ? '<img class="hand" src="'+HAND+'" alt="">' : '';
+  if(G.taught<2) G.taught++;
+  n.innerHTML='<div class="rp"></div><div class="rp"></div><div class="rp"></div>'+
+    '<div class="tm"></div><div class="body"></div>'+
+    '<div class="lbl">＋'+amt+' '+RNAME[k]+'</div>'+teach;
+  n.addEventListener('pointerdown',function(){
+    if(n.classList.contains('gone')) return;
+    R[k]+=amt;
+    floatText('＋'+amt+' '+RNAME[k],x,y-44,k);
+    bump(k); sparkAt(x,y,9);
+    var rw=document.createElement('div'); rw.className='rep';
+    rw.style.left=x+'px'; rw.style.top=y+'px'; rw.style.borderWidth='5px';
+    $('nodes').appendChild(rw); setTimeout(function(){rw.remove()},820);
+    n.classList.add('gone'); setTimeout(function(){n.remove()},360);
+    renderNums();
+  });
+  $('nodes').appendChild(n);
+  setTimeout(function(){ if(!n.classList.contains('gone')){n.classList.add('gone');setTimeout(function(){n.remove()},360)} },5200);
+}
+
+/* ===== 營建 ===== */
+var pending=null;                      // 名將歸隊動畫期間的點擊先記下來，結束後自動補建
+function tryBuild(el,i){
+  if(G.over) return;
+  if(G.busy){ pending={el:el,i:i}; toast('名將歸隊中 ‧ 稍候即建'); return }
+  if(!G.started){ startGame(); return }
+  var b=BUILDINGS[i];
+  var lack=['w','i','t'].filter(function(k){ return R[k]<b.cost[k] });
+  if(lack.length){
+    lack.forEach(function(k){ var x=resBox(k); x.classList.remove('lack'); void x.offsetWidth; x.classList.add('lack') });
+    floatText('資源不足 ‧ 缺'+lack.map(function(k){return RNAME[k]}).join('、'),b.x,b.y-58,'no');
+    return;
+  }
+  R.w-=b.cost.w; R.i-=b.cost.i; R.t-=b.cost.t;
+  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  finishBuild(el,i);
+}
+function finishBuild(el,i){
+  var b=BUILDINGS[i];
+  el.classList.add('done');
+  var p=$('patches').querySelector('.patch[data-i="'+i+'"]');
+  if(p) p.classList.add('on');
+  G.built++;
+  ADD.w+=b.gain.w; ADD.i+=b.gain.i; ADD.t+=b.gain.t;
+
+  var w=document.createElement('div'); w.className='rep';
+  w.style.left=b.x+'px'; w.style.top=b.y+'px';
+  $('spots').appendChild(w); setTimeout(function(){w.remove()},820);
+  sparkAt(b.x,b.y,14);
+  floatText(b.n.replace(/ /g,'')+' 已成',b.x,b.y-62);
+  var up=[]; ['w','i','t'].forEach(function(k){ if(b.gain[k]>0) up.push(RNAME[k]+' +'+b.gain[k]) });
+  if(up.length) setTimeout(function(){ floatText(up.join(' ‧ ')+' / 秒',b.x,b.y-106) },260);
+
+  $('cityRuin').style.opacity=Math.max(0,1-G.built/BUILDINGS.length*1.05).toFixed(3);
+  $('dust').style.opacity=Math.max(0,1-G.built/BUILDINGS.length*1.3).toFixed(3);
+  render();
+
+  if(G.built%2===0 && G.gen<GENERALS.length) setTimeout(returnGeneral,520);
+  else if(G.built>=BUILDINGS.length) setTimeout(function(){ if(G.plan>=PLANS.length) toMarch(); else openPlan() },700);
+}
+
+/* ===== 名將歸隊（給產出加成）===== */
+function returnGeneral(){
+  var g=GENERALS[G.gen]; if(!g) return;
+  G.gen++; G.busy=true; g.apply();
+  var s=$('slot'+g.slot);
+  s.classList.add('in','pop');
+  setTimeout(function(){ s.classList.add('lit') },420);
+  $('spWho').textContent=g.name; $('spWhat').textContent=g.line;
+  $('speech').classList.add('on');
+  $('bn1').textContent=g.name.replace(/ /g,'')+' 歸隊';
+  $('bn2').textContent=g.buff;
+  var bb=$('banner'); bb.classList.remove('go'); void bb.offsetWidth; bb.classList.add('go');
+  render();
+  setTimeout(function(){
+    G.busy=false;
+    if(pending && !pending.el.classList.contains('done')){
+      var pd=pending; pending=null;
+      tryBuild(pd.el,pd.i);              // 把剛才被擋掉的那一下補回去
+    } else pending=null;
+    openPlan();                          // 名將一歸隊，隨即獻策
+  },1350);
+  setTimeout(function(){ $('speech').classList.remove('on') },2700);
+}
+
+/* ===== 出謀劃策 ===== */
+function openPlan(){
+  if(G.over) return;
+  if(G.plan>=PLANS.length){ if(G.built>=BUILDINGS.length) toMarch(); return }
+  G.phase='counsel';
+  $('speech').classList.remove('on');
+  $('sbCounsel').classList.add('hot'); $('nb2').classList.add('tip');
+  $('nb0').classList.remove('act'); $('nb2').classList.add('act');
+  $('phaseTag').textContent='謀略';
+  $('phaseTxt').textContent='軍師獻策 ‧ 定策而後動';
+  render();
+  var p=PLANS[G.plan];
+  var A=document.getElementById('ASSETS').dataset;
+  $('chd').textContent=p.hd;                       // 關羽獻策 / 軍師諫言 / 老將建言
+  $('cfaceImg').src=A[p.key];                      // 換成獻策者的頭像
+  $('cfn').textContent=p.who;
+  $('cnum').textContent='第 '+(G.plan+1)+' 策 / '+PLANS.length;
+  $('cq').textContent=p.q;
+  $('cres').classList.remove('on','good','bad');
+  var box=$('copts'); box.innerHTML=''; box.style.display='flex';
+  ['a','b'].forEach(function(key){
+    var o=p[key], btn=document.createElement('button');
+    btn.className='copt';
+    btn.innerHTML=o.t+'<small>'+o.s+'</small>';
+    btn.addEventListener('click',function(){ pickPlan(key) });
+    box.appendChild(btn);
+  });
+  $('counsel').classList.add('on');
+}
+function pickPlan(key){
+  var p=PLANS[G.plan], o=p[key];
+  $('copts').style.display='none';
+  var cr=$('cres');
+  cr.classList.add('on', o.good?'good':'bad');
+  $('crv').textContent=o.good?'上 策':'下 策';
+  $('crc').textContent=o.c;
+  $('crby').textContent='— '+p.who;
+  var got=[];
+  ['t','w','i'].forEach(function(k){ if(o.r[k]){ R[k]+=o.r[k]; got.push(RNAME[k]+' +'+o.r[k]); bump(k) } });
+  $('crr').textContent=got.join(' ‧ ');
+  renderNums();
+  var done=false;
+  function next(){
+    if(done) return; done=true;
+    cr.classList.remove('on');
+    $('counsel').classList.remove('on');
+    G.plan++;
+    $('sbCounsel').classList.remove('hot'); $('nb2').classList.remove('tip','act');
+    if(G.built>=BUILDINGS.length){ render(); setTimeout(toMarch,500); return }
+    // 還有工地沒蓋 → 回到營建階段
+    G.phase='build';
+    $('nb0').classList.add('act');
+    $('phaseTag').textContent='營建';
+    $('phaseTxt').textContent='續建城池，再迎老將';
+    render();
+    toast('計策已定 ‧ 續建城池');
+  }
+  $('counsel').onclick=function(){ next(); $('counsel').onclick=null };
+  setTimeout(function(){ if(!done) next() },2600);
+}
+
+/* ===== 點兵出征 ===== */
+function toMarch(){
+  if(G.marching||G.over) return;
+  G.marching=true; G.phase='march';
+  $('cityRuin').style.opacity=0; $('dust').style.opacity=0;
+  $('sbCounsel').classList.remove('hot');
+  $('nb2').classList.remove('tip');
+  $('nb0').classList.remove('act'); $('nb4').classList.add('act');
+  $('phaseTag').textContent='出征';
+  $('phaseTxt').textContent='三將待命 ‧ 點兵取洛陽';
+  $('march').classList.add('on');
+  toast('謀略已定 ‧ 可以出兵了');
+  render();
+}
+$('march').addEventListener('click',function(){
+  if(!G.marching||G.over) return;
+  if(R.t<MARCH_COST){
+    var x=resBox('t'); x.classList.remove('lack'); void x.offsetWidth; x.classList.add('lack');
+    floatText('兵力不足，再徵些兵',360,700,'no'); return;
+  }
+  R.t-=MARCH_COST; renderNums(); G.over=true;
+  $('march').classList.remove('on');
+  var f=$('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  $('bn1').textContent='大軍出征'; $('bn2').textContent='新城已立 ‧ 三將歸位';
+  var bb=$('banner'); bb.classList.remove('go'); void bb.offsetWidth; bb.classList.add('go');
+  for(var i=0;i<3;i++) setTimeout(function(){ sparkAt(130+Math.random()*460,420+Math.random()*280,12) },i*220);
+  setTimeout(function(){ $('end').classList.add('on') },2100);
+});
+
+/* ===== 側邊 / 導覽（引導用，不做假功能）===== */
+$('sbCounsel').addEventListener('click',function(){
+  if(G.phase==='counsel'&&G.plan<PLANS.length){ openPlan(); return }
+  toast(G.phase==='march'?'謀略已定，該出兵了':'名將歸隊時，軍師自會獻策');
+});
+$('sbGeneral').addEventListener('click',function(){
+  toast(G.gen<3?('名將歸隊 '+G.gen+' / 3 ‧ 續建城池'):'三將已歸位');
+});
+$('sbBenefit').addEventListener('click',function(){ toast('完成城鎮建設可解鎖機制') });
+[['nb0','內城：點工地築城'],['nb1','名將：每建兩處迎回一將'],
+ ['nb2','謀略：名將歸隊時獻策'],['nb3','軍務：徵集資源'],['nb4','世界：點兵出征']]
+.forEach(function(a){ $(a[0]).addEventListener('click',function(){ toast(a[1]) }) });
+
+var toastT=null;
+function toast(t){
+  var el=$('toast'); el.textContent=t;
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(function(){ el.classList.remove('on') },1600);
+}
+
+/* ===== 特效 / 顯示 ===== */
+function sparkAt(x,y,n){
+  if(!Element.prototype.animate) return;
+  for(var i=0;i<n;i++){
+    var m=document.createElement('div'); m.className='mote';
+    m.style.left=x+'px'; m.style.top=y+'px';
+    $('spots').appendChild(m);
+    var a=Math.PI*2/n*i+Math.random()*.4, d=70+Math.random()*150, du=520+Math.random()*380;
+    try{ m.animate([
+      {transform:'translate(-50%,-50%) scale(.4)',opacity:1},
+      {transform:'translate(calc(-50% + '+Math.cos(a)*d+'px),calc(-50% + '+(Math.sin(a)*d-40)+'px)) scale(1)',opacity:0}
+    ],{duration:du,easing:'cubic-bezier(.2,.7,.3,1)'}); }catch(e){}
+    setTimeout(function(el){return function(){el.remove()}}(m),du+60);
+  }
+}
+function floatText(t,x,y,cls){
+  var d=document.createElement('div'); d.className='float'+(cls?' '+cls:''); d.textContent=t;
+  d.style.left=x+'px'; d.style.top=y+'px';
+  stage.appendChild(d); setTimeout(function(){d.remove()},1080);
+}
+function bump(k){ var x=resBox(k); x.classList.remove('up'); void x.offsetWidth; x.classList.add('up') }
+
+function renderNums(){
+  $('nWood').textContent=nf(R.w); $('nIron').textContent=nf(R.i); $('nTroop').textContent=nf(R.t);
+  $('rWood').textContent='+'+nf(rate('w'))+' / 秒';
+  $('rIron').textContent='+'+nf(rate('i'))+' / 秒';
+  $('rTroop').textContent='+'+nf(rate('t'))+' / 秒';
+  renderSpots();
+  if(G.marching){
+    var ok=R.t>=MARCH_COST;
+    $('march').classList.toggle('poor',!ok);
+    $('marchSub').textContent=ok?('兵力 '+nf(R.t)+' ‧ 消耗 '+MARCH_COST):('需 兵力 '+MARCH_COST+'（現有 '+nf(R.t)+'）');
+  }
+}
+function renderSpots(){
+  var sp=$('spots').querySelectorAll('.spot');
+  for(var j=0;j<sp.length;j++){
+    var el=sp[j]; if(el.classList.contains('done')) continue;
+    var b=BUILDINGS[+el.dataset.i], ok=true, ems=el.querySelectorAll('.cost em');
+    for(var m=0;m<ems.length;m++){
+      var k=ems[m].dataset.k, enough=R[k]>=b.cost[k];
+      ems[m].classList.toggle('no',!enough);
+      if(!enough) ok=false;
+    }
+    el.classList.toggle('rdy',ok); el.classList.toggle('poor',!ok);
+  }
+}
+function render(){
+  if(G.phase==='build'){ $('phaseNum').textContent=G.built+' / '+BUILDINGS.length;
+    $('pfill').style.width=(G.built/BUILDINGS.length*100)+'%'; }
+  else if(G.phase==='counsel'){ $('phaseNum').textContent=G.plan+' / '+PLANS.length;
+    $('pfill').style.width=(G.plan/PLANS.length*100)+'%'; }
+  else { $('phaseNum').textContent='待 出 兵'; $('pfill').style.width='100%'; }
+  renderNums();
+}
+
+$('end').addEventListener('click',clickThrough);
+$('cta').addEventListener('click',function(e){e.stopPropagation();clickThrough()});
+render();
+</script>
+</body>
+</html>
