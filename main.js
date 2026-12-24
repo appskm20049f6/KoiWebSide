@@ -21,3 +21,24 @@ document.addEventListener('DOMContentLoaded', () => {
   addEventListener('hashchange', revealHash);
   revealHash();
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.getElementById('copy-discord');
+  const username = document.getElementById('discord-username');
+  const status = document.getElementById('copy-status');
+  if (!button || !username || !status) return;
+  button.addEventListener('click', async () => {
+    try {
+      if (!navigator.clipboard) throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(username.textContent.trim());
+      status.textContent = '已複製 Discord 帳號';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(username);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = '已選取帳號，請使用複製功能';
+    }
+  });
+});
