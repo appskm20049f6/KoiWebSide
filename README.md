@@ -13,3 +13,7 @@
 ## SEO / 社群預覽
 
 各 HTML 頁面有個別標題、描述、canonical URL、Open Graph、Twitter/X large card、robots meta 與 JSON-LD。預覽圖位於 `img/og/`（1200×630 JPEG）。網站地圖： https://appskm20049f6.github.io/KoiWebSide/sitemap.xml 。此為 GitHub Pages 專案子路徑；robots.txt 若要在搜尋引擎治理全網域，應置於主機根路徑（不是本專案子目錄）。沒有因本專案修改其他 repository 或根網域規則。搜尋平台的收錄、排名及預覽更新由各平台決定。
+
+## 擴充案例
+
+首頁完整呈現 23 項作品與案例；`shogi-editor.html` 將棋教材工具包含匿名實際操作截圖；`casebook.html` 彙整其他實作與匿名原型。舊版與相關模組合併，不公開私有原始碼或客戶資料。案例新樣式位於 `casebook.css`。
