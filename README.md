@@ -16,6 +16,8 @@
 
 ## 擴充案例
 
-首頁完整呈現 22 項作品與案例；`shogi-editor.html` 將棋教材工具包含匿名實際操作截圖；`casebook.html` 彙整其他實作與匿名原型。舊版與相關模組合併，不公開私有原始碼或客戶資料。案例新樣式位於 `casebook.css`。
+首頁完整呈現 24 項作品與案例；`shogi-editor.html` 將棋教材工具包含匿名實際操作截圖；`casebook.html` 彙整其他實作與匿名原型。舊版與相關模組合併，不公開私有原始碼或客戶資料。案例新樣式位於 `casebook.css`。
 
 首頁聯絡區提供 KOISHOGI YouTube 頻道連結。
+
+網頁設計：棋間 `designs/shogi.html` 與森邸 `designs/property-auction.html` 為獨立純 HTML 展示，樣式與互動皆內嵌。
