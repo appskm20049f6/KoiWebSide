@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>餐館經營｜玩法展示</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1416;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  body{display:flex;align-items:center;justify-content:center;padding-top:46px;box-sizing:border-box}
+  canvas{display:block;background:#1c2a2e}
+#portfolio-tools{position:fixed;z-index:9999;left:6px;top:6px;display:flex;gap:7px;align-items:center;padding:6px 9px;color:#e7ebdd;background:rgba(14,37,52,.95);font:600 12px system-ui,sans-serif;border:1px solid #8ea69b;border-radius:6px}#portfolio-tools a{color:#eff9f2;text-decoration:none}#portfolio-tools span{color:#aff1cb}#portfolio-tools button{font:inherit;color:#fff;background:#36685f;border:0;border-radius:3px;padding:4px;cursor:pointer}</style>
+</head>
+<body><div id="portfolio-tools"><a href="../games.html#awakening">← 作品集</a><span>匿名玩法展示</span><button onclick="location.reload()">重新開始</button></div>
+<canvas id="c" tabindex="0" style="outline:none"></canvas>
+<script>
+(() => {
+'use strict';
+const W = 1600, H = 900, R = 22;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let scale = 1;
+function resize() {
+  const s = Math.min(innerWidth / W, (innerHeight - 46) / H);
+  const d = Math.min(window.devicePixelRatio || 1, 2);
+  cv.style.width = (W * s) + 'px'; cv.style.height = (H * s) + 'px';
+  cv.width = Math.round(W * s * d); cv.height = Math.round(H * s * d);
+  scale = s * d;
+}
+addEventListener('resize', resize); resize();
+
+const FONT = '"Microsoft JhengHei","PingFang TC","Noto Sans TC","Segoe UI Emoji",sans-serif';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- 資料 ---------- */
+const ING = { cab: { day: 1 }, bun: { day: 1 }, meat: { day: 2 }, chili: { day: 2 }, rice: { day: 3 } };
+const ING_ORDER = ['meat', 'cab', 'bun', 'rice', 'chili'];
+const RECIPES = [
+  { id: 'veg',   name: '炒青菜', st: 'wok', ing: ['cab'],           price: 10, day: 1 },
+  { id: 'soup',  name: '餛飩湯', st: 'pot', ing: ['bun'],           price: 12, day: 1 },
+  { id: 'spicy', name: '辣炒肉', st: 'wok', ing: ['meat', 'chili'], price: 18, day: 2 },
+  { id: 'don',   name: '肉燥飯', st: 'pot', ing: ['rice', 'meat'],  price: 20, day: 3 },
+];
+const RMAP = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+const ST_NAME = { wok: '炒鍋', pot: '湯鍋' };
+const DAYLEN = 120, COOK = 4, BURN = 9;
+const GUESTS = ['zhaoyun', 'simayi', 'lubu', 'caocao'];
+const HELPERS = [{ id: 'zhugeliang', name: '諸葛亮' }, { id: 'zhaoyun', name: '趙雲' }, { id: 'simayi', name: '司馬懿' }];   // 單人模式可選的 AI 幫手
+const HEROES = ['machao', ...HELPERS.map(h => h.id)];
+
+/* ---------- 圖片素材 ---------- */
+const ASSET={"bg": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22%23172e33%22/%3E%3Crect%20x%3D%22100%22%20y%3D%22100%22%20width%3D%221400%22%20height%3D%22552%22%20rx%3D%2215%22%20fill%3D%22%23bc986a%22%20stroke%3D%22%23694c39%22%20stroke-width%3D%2212%22/%3E%3Cpath%20d%3D%22M110%20160H1492M110%20220H1492M110%20280H1492M110%20340H1492M110%20400H1492M110%20460H1492M110%20520H1492M110%20580H1492%22%20stroke%3D%22%239c7d58%22%20stroke-width%3D%222%22%20opacity%3D%22.65%22/%3E%3Crect%20x%3D%22573%22%20y%3D%22110%22%20width%3D%2236%22%20height%3D%22280%22%20rx%3D%225%22%20fill%3D%22%23655142%22%20stroke%3D%22%23423b34%22%20stroke-width%3D%225%22/%3E%3Crect%20x%3D%22573%22%20y%3D%22548%22%20width%3D%2236%22%20height%3D%2292%22%20rx%3D%225%22%20fill%3D%22%23655142%22%20stroke%3D%22%23423b34%22%20stroke-width%3D%225%22/%3E%3Crect%20x%3D%22200.5%22%20y%3D%22113%22%20width%3D%2264%22%20height%3D%2266%22%20rx%3D%227%22%20fill%3D%22%23765632%22%20stroke%3D%22%23f0d19d%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22271.0%22%20y%3D%22113%22%20width%3D%2264%22%20height%3D%2266%22%20rx%3D%227%22%20fill%3D%22%23765632%22%20stroke%3D%22%23f0d19d%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22341.5%22%20y%3D%22113%22%20width%3D%2264%22%20height%3D%2266%22%20rx%3D%227%22%20fill%3D%22%23765632%22%20stroke%3D%22%23f0d19d%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22412.0%22%20y%3D%22113%22%20width%3D%2264%22%20height%3D%2266%22%20rx%3D%227%22%20fill%3D%22%23765632%22%20stroke%3D%22%23f0d19d%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22482.5%22%20y%3D%22113%22%20width%3D%2264%22%20height%3D%2266%22%20rx%3D%227%22%20fill%3D%22%23765632%22%20stroke%3D%22%23f0d19d%22%20stroke-width%3D%223%22/%3E%3Crect%20x%3D%22109%22%20y%3D%22207%22%20width%3D%2293%22%20height%3D%2299%22%20rx%3D%228%22%20fill%3D%22%233c5156%22%20stroke%3D%22%23cbbfb2%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22248%22%20r%3D%2232%22%20fill%3D%22%2329383e%22%20stroke%3D%22%239bb1b6%22%20stroke-width%3D%227%22/%3E%3Crect%20x%3D%22109%22%20y%3D%22322%22%20width%3D%2293%22%20height%3D%2299%22%20rx%3D%228%22%20fill%3D%22%233c5156%22%20stroke%3D%22%23cbbfb2%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22363%22%20r%3D%2232%22%20fill%3D%22%2329383e%22%20stroke%3D%22%239bb1b6%22%20stroke-width%3D%227%22/%3E%3Crect%20x%3D%22116%22%20y%3D%22438%22%20width%3D%2278%22%20height%3D%2278%22%20rx%3D%228%22%20fill%3D%22%234f6d57%22%20stroke%3D%22%23304c3b%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22114%22%20y%3D%22535%22%20width%3D%22118%22%20height%3D%22105%22%20rx%3D%2212%22%20fill%3D%22%23725235%22%20stroke%3D%22%23b28d5c%22%20stroke-width%3D%225%22/%3E%3Crect%20x%3D%22322.0%22%20y%3D%22582%22%20width%3D%2276%22%20height%3D%2258%22%20rx%3D%226%22%20fill%3D%22%23d7b586%22%20stroke%3D%22%237c573a%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22400.5%22%20y%3D%22582%22%20width%3D%2276%22%20height%3D%2258%22%20rx%3D%226%22%20fill%3D%22%23d7b586%22%20stroke%3D%22%237c573a%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22479.0%22%20y%3D%22582%22%20width%3D%2276%22%20height%3D%2258%22%20rx%3D%226%22%20fill%3D%22%23d7b586%22%20stroke%3D%22%237c573a%22%20stroke-width%3D%224%22/%3E%3Crect%20x%3D%22740%22%20y%3D%22222%22%20width%3D%22120%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%239e633e%22%20stroke%3D%22%235b3a27%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22757%22%20y%3D%22233%22%20width%3D%2286%22%20height%3D%2266%22%20rx%3D%2210%22%20fill%3D%22%23e8c695%22/%3E%3Crect%20x%3D%22968%22%20y%3D%22222%22%20width%3D%22120%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%239e633e%22%20stroke%3D%22%235b3a27%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22985%22%20y%3D%22233%22%20width%3D%2286%22%20height%3D%2266%22%20rx%3D%2210%22%20fill%3D%22%23e8c695%22/%3E%3Crect%20x%3D%221205%22%20y%3D%22222%22%20width%3D%22120%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%239e633e%22%20stroke%3D%22%235b3a27%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%221222%22%20y%3D%22233%22%20width%3D%2286%22%20height%3D%2266%22%20rx%3D%2210%22%20fill%3D%22%23e8c695%22/%3E%3Crect%20x%3D%22681%22%20y%3D%22444%22%20width%3D%22120%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%239e633e%22%20stroke%3D%22%235b3a27%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%22698%22%20y%3D%22455%22%20width%3D%2286%22%20height%3D%2266%22%20rx%3D%2210%22%20fill%3D%22%23e8c695%22/%3E%3Crect%20x%3D%22992%22%20y%3D%22444%22%20width%3D%22120%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%239e633e%22%20stroke%3D%22%235b3a27%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%221009%22%20y%3D%22455%22%20width%3D%2286%22%20height%3D%2266%22%20rx%3D%2210%22%20fill%3D%22%23e8c695%22/%3E%3Crect%20x%3D%221273%22%20y%3D%22444%22%20width%3D%22120%22%20height%3D%2296%22%20rx%3D%2216%22%20fill%3D%22%239e633e%22%20stroke%3D%22%235b3a27%22%20stroke-width%3D%226%22/%3E%3Crect%20x%3D%221290%22%20y%3D%22455%22%20width%3D%2286%22%20height%3D%2266%22%20rx%3D%2210%22%20fill%3D%22%23e8c695%22/%3E%3C/svg%3E", "guest_caocao_1": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23587b8c%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_caocao_2": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23587b8c%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2063H62%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_caocao_3": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23587b8c%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2068Q52%2058%2062%2068%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_lubu_1": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23a25d45%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_lubu_2": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23a25d45%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2063H62%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_lubu_3": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23a25d45%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2068Q52%2058%2062%2068%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_simayi_1": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%2376679f%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_simayi_2": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%2376679f%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2063H62%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_simayi_3": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%2376679f%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2068Q52%2058%2062%2068%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_zhaoyun_1": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23487d72%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_zhaoyun_2": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23487d72%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2063H62%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "guest_zhaoyun_3": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23487d72%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2068Q52%2058%2062%2068%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "hero_machao": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23a77938%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "hero_simayi": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%2376679f%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "hero_zhaoyun": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23487d72%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "hero_zhugeliang": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%22104%22%20height%3D%22135%22%20viewBox%3D%220%200%20104%20135%22%3E%3Crect%20x%3D%2218%22%20y%3D%2265%22%20width%3D%2268%22%20height%3D%2265%22%20rx%3D%2219%22%20fill%3D%22%23527c98%22%20stroke%3D%22%23eee0c7%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2243%22%20r%3D%2231%22%20fill%3D%22%23edcba5%22%20stroke%3D%22%23684b3d%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2238%22%20r%3D%223%22%20fill%3D%22%23432f2a%22/%3E%3Cpath%20d%3D%22M42%2061Q52%2070%2062%2061%22%20stroke%3D%22%23734c3b%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%280%20-12%29%22/%3E%3C/svg%3E", "ic_board": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E6%9D%BF%3C/text%3E%3C/svg%3E", "ic_broom": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E6%8E%83%3C/text%3E%3C/svg%3E", "ic_bun": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E9%A4%9B%3C/text%3E%3C/svg%3E", "ic_cab": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23427a51%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E8%8F%9C%3C/text%3E%3C/svg%3E", "ic_cab_cut": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23427a51%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E5%88%87%E8%8F%9C%3C/text%3E%3C/svg%3E", "ic_chili": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23986342%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E6%A4%92%3C/text%3E%3C/svg%3E", "ic_chili_cut": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23986342%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E5%88%87%E6%A4%92%3C/text%3E%3C/svg%3E", "ic_coin": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E9%87%91%3C/text%3E%3C/svg%3E", "ic_dirty": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E9%AB%92%3C/text%3E%3C/svg%3E", "ic_don": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E7%87%A5%E9%A3%AF%3C/text%3E%3C/svg%3E", "ic_meat": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23986342%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E8%82%89%3C/text%3E%3C/svg%3E", "ic_meat_cut": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23986342%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E5%88%87%E8%82%89%3C/text%3E%3C/svg%3E", "ic_rice": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E7%B1%B3%3C/text%3E%3C/svg%3E", "ic_soup": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%237d623d%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E6%B9%AF%3C/text%3E%3C/svg%3E", "ic_spicy": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23986342%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E8%BE%A3%E8%82%89%3C/text%3E%3C/svg%3E", "ic_veg": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2290%22%20height%3D%2290%22%20viewBox%3D%220%200%2090%2090%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2282%22%20height%3D%2282%22%20rx%3D%2218.0%22%20fill%3D%22%23427a51%22%20stroke%3D%22%23dac594%22%20stroke-width%3D%224%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dy%3D%22.32em%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6e7b8%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2233.3%22%3E%E7%82%92%E8%8F%9C%3C/text%3E%3C/svg%3E"};
+function assetSrc(n){return ASSET[n]}
+const IMGS = {};
+function load(n) { const im = new Image(); im.src = assetSrc(n); IMGS[n] = im; }
+['bg', ...HEROES.map(h => 'hero_' + h), ...['meat', 'cab', 'bun', 'rice', 'chili', 'veg', 'soup', 'spicy', 'don', 'broom', 'coin', 'dirty', 'board', 'cab_cut', 'meat_cut', 'chili_cut'].map(n => 'ic_' + n)].forEach(load);
+for (const g of GUESTS) for (const e of [1, 2, 3]) load('guest_' + g + '_' + e);
+const ready = n => IMGS[n] && IMGS[n].complete && IMGS[n].naturalWidth > 0;
+
+/* ---------- 場景 ---------- */
+const FL = { x: 110, y: 112, x2: 1492, y2: 640 };
+const crates = ING_ORDER.map((id, i) => ({ kind: 'crate', id, x: 200.5 + i * 70.5, y: 113, w: 64, h: 66 }));
+const stations = [
+  { kind: 'station', type: 'wok', x: 109, y: 207, w: 93, h: 99 },
+  { kind: 'station', type: 'pot', x: 109, y: 322, w: 93, h: 99 },
+];
+const trash = { kind: 'trash', x: 116, y: 438, w: 78, h: 78 };
+const board = { kind: 'board', x: 322, y: 582, w: 76, h: 58 };   // 砧板（備菜台最左格）
+const slots = [1, 2].map(i => ({ kind: 'slot', x: 322 + i * 78.5, y: 582, w: 76, h: 58, item: null }));
+const CUT = { cab: 1, meat: 1, chili: 1 };   // 要先切才能下鍋的食材
+const CHOP = 1.5;
+const tables = [[800, 258], [1028, 258], [1265, 258], [741, 480], [1052, 480], [1333, 480]]
+  .map(([cx, cy]) => ({ kind: 'table', cx, cy, x: cx - 60, y: cy - 56, w: 120, h: 114 }));
+const decor = [
+  { x: 114, y: 535, w: 118, h: 105 },          // 木桶
+  { x: 573, y: 110, w: 36, h: 280 },           // 隔間牆上
+  { x: 573, y: 548, w: 36, h: 92 },            // 隔間牆下
+];
+const inter = [...crates, ...stations, trash, board, ...slots, ...tables];
+const obs = [...inter, ...decor];
+
+/* ---------- 狀態 ---------- */
+const G = {
+  state: 'menu', mode: 1, day: 1, coins: 0, dayEarn: 0, dayT: 0, served: 0, lost: 0,
+  queue: 0, spawnT: 0, seatT: 0, players: [], floats: [], T: 0, passed: false,
+};
+window.G = G;
+const goal = () => 40 + G.day * 12;
+const patienceMax = () => Math.max(50, 78 - G.day * 3);
+const spawnInt = () => Math.max(4.5, 10 - G.day * 0.9) / (G.mode === 2 ? 1.25 : 1);
+const unlocked = () => RECIPES.filter(r => r.day <= G.day);
+
+function resetDay() {
+  G.dayT = 0; G.dayEarn = 0; G.served = 0; G.lost = 0; G.queue = 1; G.qi = 0; G.spawnT = 0; G.seatT = 0.5; G.floats = [];
+  for (const s of stations) { s.items = []; s.state = 'idle'; s.t = 0; s.recipe = null; }
+  for (const s of slots) s.item = null;
+  for (const t of tables) { t.state = 'empty'; t.order = null; t.pat = 0; t.t = 0; t.shake = 0; t.cols = []; t.clean = 0; t.who = []; }
+  const defs = [
+    { x: 300, y: 400, col: '#4aa3ff', img: 'hero_machao', tag: 'P1' },
+    { x: 470, y: 450, col: '#5fd068', img: 'hero_zhugeliang', tag: 'P2' },
+  ];
+  if (G.mode === 1 && G.helper) defs[1] = { x: HOME[0], y: HOME[1], col: '#f2a233', img: 'hero_' + G.helper, tag: 'AI', ai: { task: null, wait: 0.5, think: 0 } };
+  G.players = defs.slice(0, G.mode === 1 && G.helper ? 2 : G.mode).map(d => ({ ...d, dx: 0, dy: 1, flip: 1, hold: null, busy: 0, moving: false, cleanT: null }));
+}
+function startGame(mode) { G.mode = mode; G.day = 1; G.coins = 0; G.helper = null; resetDay(); G.state = 'play'; initAudio(); }
+
+/* Silent portfolio demo: retain visual feedback only. */
+function initAudio() {}
+function sfx() {}
+const float = (x, y, txt, col = '#ffd84a') => G.floats.push({ x, y, txt, col, t: 0 });
+
+/* ---------- 互動 ---------- */
+function target(p) {
+  const fx = p.x + p.dx * 26, fy = p.y + p.dy * 26;
+  let best = null, bd = 48;
+  for (const o of inter) {
+    for (const r of o.alt ? [o, o.alt] : [o]) {
+      const cx = clamp(fx, r.x, r.x + r.w), cy = clamp(fy, r.y, r.y + r.h);
+      const d = Math.hypot(fx - cx, fy - cy);
+      if (d < bd) { bd = d; best = o; }
+    }
+  }
+  return best;
+}
+function canAdd(s, id) {
+  if (s.state !== 'idle' || s.items.includes(id)) return false;
+  const next = [...s.items, id];
+  return unlocked().some(r => r.st === s.type && next.every(i => r.ing.includes(i)));
+}
+function hand(p) {
+  if (G.state !== 'play' || p.busy > 0) return;
+  const t = target(p); if (!t) return;
+  const no = () => { float(p.x, p.y - 70, '✗', '#ff6b5e'); sfx(140, 0.12, 'sawtooth'); };
+  if (t.kind === 'crate') {
+    if (ING[t.id].day > G.day) { float(t.x + 31, t.y + 10, `第${ING[t.id].day}天解鎖`, '#ddd'); return; }
+    if (!p.hold) { p.hold = { t: 'ing', id: t.id }; sfx(520); }
+    else if (p.hold.t === 'ing' && p.hold.id === t.id && !p.hold.cut) { p.hold = null; sfx(380); }
+    else no();
+  } else if (t.kind === 'station') {
+    if (t.state === 'burnt') { t.state = 'idle'; t.items = []; float(t.x + 44, t.y, '清掉焦鍋', '#bbb'); sfx(200, 0.15); }
+    else if (t.state === 'done') {
+      if (!p.hold) { p.hold = { t: 'dish', id: t.recipe.id }; t.state = 'idle'; t.items = []; t.recipe = null; sfx(660); }
+      else no();
+    } else if (t.state === 'idle') {
+      if (p.hold && p.hold.t === 'ing') {
+        if (CUT[p.hold.id] && !p.hold.cut) { float(p.x, p.y - 120, '要先切！', '#ffd84a'); sfx(140, 0.12, 'sawtooth'); }
+        else if (canAdd(t, p.hold.id)) {
+          t.items.push(p.hold.id); p.hold = null; sfx(440);
+          const r = unlocked().find(r => r.st === t.type && r.ing.length === t.items.length && r.ing.every(i => t.items.includes(i)));
+          if (r) { t.state = 'cook'; t.recipe = r; t.t = 0; }
+        } else no();
+      } else if (!p.hold && t.items.length) { const id = t.items.pop(); p.hold = { t: 'ing', id, cut: !!CUT[id] }; sfx(520); }
+      else if (p.hold) no();
+    }
+  } else if (t.kind === 'trash') {
+    if (p.hold) { p.hold = null; sfx(180, 0.12); }
+  } else if (t.kind === 'board') {
+    if (G.players.some(q => q.chopping)) no();
+    else if (p.hold && p.hold.t === 'ing' && CUT[p.hold.id] && !p.hold.cut) { p.chopping = true; p.busy = CHOP; sfx(700, 0.05); }
+    else if (p.hold && p.hold.t === 'ing' && !CUT[p.hold.id]) float(p.x, p.y - 120, '這個不用切', '#ddd');
+    else if (p.hold && p.hold.t === 'ing') float(p.x, p.y - 120, '已經切好了', '#ddd');
+    else if (p.hold) no();
+    else float(board.x + 38, board.y - 10, '拿食材來切', '#ddd');
+  } else if (t.kind === 'slot') {
+    const tmp = t.item; t.item = p.hold; p.hold = tmp; sfx(480);
+  } else if (t.kind === 'table') {
+    if (t.state === 'waiting' && p.hold && p.hold.t === 'dish') {
+      if (p.hold.id === t.order) {
+        const r = RMAP[t.order], gain = r.price + Math.round(5 * t.pat / patienceMax());
+        G.coins += gain; G.dayEarn += gain; G.served++;
+        float(t.cx, t.cy - 100, `+${gain} 金`); sfx(780, 0.1); setTimeout(() => sfx(1040, 0.14), 90);
+        p.hold = null; t.state = 'eating'; t.t = 5;
+      } else { t.shake = 0.4; no(); }
+    } else if (t.state === 'dirty') { float(t.cx, t.cy - 80, '用掃把清理', '#ddd'); }
+  }
+}
+function broom(p) {
+  if (G.state !== 'play' || p.busy > 0) return;
+  const t = target(p);
+  p.busy = 0.35; p.sweep = 0.35;
+  if (t && t.kind === 'table' && t.state === 'dirty') { p.busy = 1.0; p.sweep = 1.0; p.cleanT = t; sfx(300, 0.2, 'triangle'); }
+  else sfx(260, 0.06, 'triangle');
+}
+
+/* ---------- 輸入 ---------- */
+const keys = {};
+const joy = { id: null, x: 0, y: 0 };
+const JOY = { x: 190, y: 745, r: 105 }, BTN_HAND = { x: 1312, y: 772, r: 70 }, BTN_BROOM = { x: 1470, y: 772, r: 70 }, BTN_PAUSE = { x: 1512, y: 14, w: 66, h: 64 };
+let btnFlash = { hand: 0, broom: 0 };
+// 按鍵辨識：優先用實體鍵位 code，取不到時退回 key / keyCode（部分環境或輸入法下 code 會是空的）
+const KEY2CODE = { w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD', e: 'KeyE', f: 'KeyF', g: 'KeyG', k: 'KeyK', l: 'KeyL', p: 'KeyP', ' ': 'Space', spacebar: 'Space', enter: 'Enter', escape: 'Escape', esc: 'Escape',
+  arrowup: 'ArrowUp', arrowdown: 'ArrowDown', arrowleft: 'ArrowLeft', arrowright: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', '1': 'Digit1', '2': 'Digit2', '3': 'Digit3' };
+const KC2CODE = { 87: 'KeyW', 65: 'KeyA', 83: 'KeyS', 68: 'KeyD', 69: 'KeyE', 70: 'KeyF', 71: 'KeyG', 75: 'KeyK', 76: 'KeyL', 80: 'KeyP', 32: 'Space', 13: 'Enter', 27: 'Escape', 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown', 49: 'Digit1', 50: 'Digit2', 51: 'Digit3' };
+function codeOf(e) { if (e.code && e.code !== 'Unidentified') return e.code; return KEY2CODE[String(e.key || '').toLowerCase()] || KC2CODE[e.keyCode || e.which] || ''; }
+let imeWarn = 0;
+addEventListener('keydown', e => {
+  const c = codeOf(e);
+  if (e.keyCode === 229 || e.key === 'Process' || e.isComposing) imeWarn = 4;   // 中文輸入法攔截了按鍵
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(c)) e.preventDefault();
+  if (e.repeat || !c) return;
+  keys[c] = true; initAudio();
+  if (G.state === 'menu') { if (c === 'Digit1' || c === 'Enter' || c === 'Space') startGame(1); if (c === 'Digit2') startGame(2); return; }
+  if (G.state === 'dayend') {
+    if (picking()) { const n = ['Digit1', 'Digit2', 'Digit3'].indexOf(c); if (n >= 0 && HELPERS[n]) pickHelper(HELPERS[n].id); else if (c === 'Escape') nextDay(); }
+    else if (c === 'Enter' || c === 'Space') nextDay();
+    return;
+  }
+  if (c === 'Escape' || c === 'KeyP') { togglePause(); return; }
+  if (G.state !== 'play') return;
+  const p1 = G.players[0], p2 = G.mode === 2 ? G.players[1] : p1;
+  if (c === 'Space' || c === 'KeyF') hand(p1);
+  if (c === 'KeyG' || c === 'KeyE') broom(p1);
+  if (c === 'Enter' || c === 'KeyK') hand(p2);
+  if (c === 'KeyL' || c === 'ShiftRight') broom(p2);
+});
+addEventListener('keyup', e => { const c = codeOf(e); if (c) keys[c] = false; });
+// 滑鼠點進遊戲後把鍵盤焦點抓回來（嵌在面板或框架裡時，不抓焦點鍵盤會沒反應）
+function grabFocus() { try { window.focus(); cv.focus({ preventScroll: true }); } catch (_) {} }
+addEventListener('load', grabFocus);
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+function togglePause() { if (G.state === 'play') G.state = 'pause'; else if (G.state === 'pause') G.state = 'play'; }
+const picking = () => G.state === 'dayend' && G.mode === 1 && G.passed && !G.helper;   // 單人過關且還沒有幫手 → 選幫手
+function pickHelper(id) { G.helper = id; sfx(880, 0.12, 'triangle', 0.08); nextDay(); }
+function helperCards() { const w = 190, gap = 26, n = HELPERS.length, x0 = 800 - (n * w + (n - 1) * gap) / 2; return HELPERS.map((h, i) => ({ h, x: x0 + i * (w + gap), y: 395, w, h2: 240 })); }
+const SKIP_B = { x: 690, y: 652, w: 220, h: 50 };
+function nextDay() { if (G.passed) G.day++; else G.coins -= G.dayEarn; resetDay(); G.state = 'play'; }
+
+function pt(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+const inC = (p, c) => Math.hypot(p.x - c.x, p.y - c.y) <= c.r;
+const inR = (p, r) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h;
+const MENU_B1 = { x: 470, y: 640, w: 300, h: 84 }, MENU_B2 = { x: 830, y: 640, w: 300, h: 84 }, END_B = { x: 620, y: 600, w: 360, h: 84 };
+cv.addEventListener('pointerdown', e => {
+  e.preventDefault(); initAudio(); grabFocus();
+  const p = pt(e);
+  if (G.state === 'menu') { if (inR(p, MENU_B1)) startGame(1); else if (inR(p, MENU_B2)) startGame(2); return; }
+  if (G.state === 'dayend') {
+    if (picking()) { const c = helperCards().find(c => inR(p, { x: c.x, y: c.y, w: c.w, h: c.h2 })); if (c) pickHelper(c.h.id); else if (inR(p, SKIP_B)) nextDay(); }
+    else if (inR(p, END_B)) nextDay();
+    return;
+  }
+  if (inR(p, BTN_PAUSE)) { togglePause(); return; }
+  if (G.state === 'pause') { togglePause(); return; }
+  if (inC(p, { ...JOY, r: JOY.r + 30 })) { joy.id = e.pointerId; setJoy(p); try { cv.setPointerCapture(e.pointerId); } catch (_) {} }
+  else if (inC(p, BTN_HAND)) { btnFlash.hand = 0.15; hand(G.players[0]); }
+  else if (inC(p, BTN_BROOM)) { btnFlash.broom = 0.15; broom(G.players[0]); }
+});
+function setJoy(p) {
+  let dx = (p.x - JOY.x) / 60, dy = (p.y - JOY.y) / 60; const m = Math.hypot(dx, dy);
+  if (m > 1) { dx /= m; dy /= m; } joy.x = dx; joy.y = dy;
+}
+cv.addEventListener('pointermove', e => { if (e.pointerId === joy.id) setJoy(pt(e)); });
+const joyEnd = e => { if (e.pointerId === joy.id) { joy.id = null; joy.x = joy.y = 0; } };
+cv.addEventListener('pointerup', joyEnd); cv.addEventListener('pointercancel', joyEnd);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- 更新 ---------- */
+function blocked(x, y) {
+  if (x < FL.x + R || x > FL.x2 - R || y < FL.y + R || y > FL.y2 - R) return true;
+  for (const o of obs) {
+    const cx = clamp(x, o.x, o.x + o.w), cy = clamp(y, o.y, o.y + o.h);
+    if ((x - cx) ** 2 + (y - cy) ** 2 < R * R) return true;
+  }
+  return false;
+}
+/* ---------- AI 幫手：上菜、掃桌 ---------- */
+const HOME = [690, 345], CELL = 14, GW = Math.ceil((FL.x2 - FL.x) / CELL), GH = Math.ceil((FL.y2 - FL.y) / CELL);
+let GRID = null;
+function grid() {
+  if (!GRID) { GRID = new Uint8Array(GW * GH); for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) GRID[y * GW + x] = blocked(FL.x + (x + 0.5) * CELL, FL.y + (y + 0.5) * CELL) ? 1 : 0; }
+  return GRID;
+}
+const cellOf = (x, y) => [clamp(Math.floor((x - FL.x) / CELL), 0, GW - 1), clamp(Math.floor((y - FL.y) / CELL), 0, GH - 1)];
+// 站在物件哪裡、面向哪邊才選得到它
+function stands(o) {
+  if (!o._st) { const d = R + 4, cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+    o._st = [[cx, o.y - d, 0, 1], [cx, o.y + o.h + d, 0, -1], [o.x - d, cy, 1, 0], [o.x + o.w + d, cy, -1, 0]].filter(([x, y, dx, dy]) => !blocked(x, y) && target({ x, y, dx, dy }) === o); }
+  return o._st;
+}
+// 格子廣度優先搜尋：從 b 走到最近的一個候選站位，回傳路徑點與到達後的面向
+function route(b, cands) {
+  const g = grid(), dist = new Int32Array(GW * GH).fill(-1), prev = new Int32Array(GW * GH).fill(-1), q = new Int32Array(GW * GH);
+  const [sx, sy] = cellOf(b.x, b.y), s0 = sy * GW + sx; let h = 0, t = 0; dist[s0] = 0; q[t++] = s0;
+  while (h < t) { const c = q[h++], cx = c % GW, cy = (c - cx) / GW;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const n = ny * GW + nx; if (dist[n] >= 0 || g[n]) continue; dist[n] = dist[c] + 1; prev[n] = c; q[t++] = n; } }
+  let best = null, bd = 1e9;
+  for (const cand of cands) { const [gx, gy] = cellOf(cand[0], cand[1]);
+    for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) { const nx = gx + ox, ny = gy + oy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue; const n = ny * GW + nx, d = dist[n]; if (d >= 0 && d + Math.abs(ox) + Math.abs(oy) < bd) { bd = d + Math.abs(ox) + Math.abs(oy); best = { n, cand }; } } }
+  if (!best) return null;
+  const pts = [[best.cand[0], best.cand[1]]];
+  for (let c = best.n; c !== s0 && c >= 0; c = prev[c]) pts.push([FL.x + (c % GW + 0.5) * CELL, FL.y + (Math.floor(c / GW) + 0.5) * CELL]);
+  return { pts: pts.reverse(), face: [best.cand[2], best.cand[3]] };
+}
+function botPlan(b) {
+  const waiting = tables.filter(t => t.state === 'waiting').sort((a, c) => a.pat - c.pat);
+  if (b.hold) {
+    const t = waiting.find(t => t.order === b.hold.id); if (t) return { o: t, act: 'hand' };
+    const s = slots.find(s => !s.item); return s ? { o: s, act: 'hand' } : null;
+  }
+  const wanted = id => waiting.some(t => t.order === id);
+  const src = stations.find(s => s.state === 'done' && wanted(s.recipe.id)) || slots.find(s => s.item && s.item.t === 'dish' && wanted(s.item.id));
+  if (src) return { o: src, act: 'hand' };
+  const dirty = tables.filter(t => t.state === 'dirty').sort((a, c) => Math.hypot(a.cx - b.x, a.cy - b.y) - Math.hypot(c.cx - b.x, c.cy - b.y));
+  if (dirty.length) return { o: dirty[0], act: 'broom' };
+  const hot = stations.find(s => s.state === 'done' && s.t > BURN * 0.55);   // 快燒焦的菜先救起來放備菜台
+  if (hot && slots.some(s => !s.item)) return { o: hot, act: 'hand' };
+  return null;
+}
+function botStep(b, dt) {
+  const a = b.ai; a.wait -= dt; a.think -= dt;
+  if (a.think <= 0) {
+    a.think = 0.5; const pl = botPlan(b);
+    if (pl) { if (!a.task || a.task.o !== pl.o || a.task.act !== pl.act) { const r = route(b, stands(pl.o)); a.task = r ? { ...pl, ...r, i: 0 } : null; } }
+    else if (a.task && a.task.o) a.task = null;
+    if (!pl && !a.task && Math.hypot(b.x - HOME[0], b.y - HOME[1]) > 40) { const r = route(b, [[HOME[0], HOME[1], 0, 1]]); a.task = r ? { o: null, act: null, ...r, i: 0 } : null; }
+  }
+  const T = a.task;
+  if (a.wait > 0 || !T) { b.moving = false; return; }
+  const [tx, ty] = T.pts[T.i], d = Math.hypot(tx - b.x, ty - b.y), step = 235 * dt;
+  if (d > step) { b.dx = (tx - b.x) / d; b.dy = (ty - b.y) / d; b.x += b.dx * step; b.y += b.dy * step; if (Math.abs(b.dx) > 0.3) b.flip = b.dx < 0 ? -1 : 1; b.moving = true; return; }
+  b.x = tx; b.y = ty;
+  if (++T.i < T.pts.length) return;
+  b.moving = false; b.dx = T.face[0]; b.dy = T.face[1]; a.task = null; a.wait = 0.25; a.think = 0;
+  if (T.act) { const pl = botPlan(b); if (pl && pl.o === T.o && pl.act === T.act) (T.act === 'hand' ? hand : broom)(b); }   // 到了再確認一次，狀況變了就不動手
+}
+function moveVec(i) {
+  let x = 0, y = 0;
+  const wasd = () => { if (keys.KeyA) x--; if (keys.KeyD) x++; if (keys.KeyW) y--; if (keys.KeyS) y++; };
+  const arr = () => { if (keys.ArrowLeft) x--; if (keys.ArrowRight) x++; if (keys.ArrowUp) y--; if (keys.ArrowDown) y++; };
+  if (G.mode === 1) { wasd(); arr(); } else if (i === 0) wasd(); else arr();
+  if (i === 0 && (joy.x || joy.y)) { x += joy.x; y += joy.y; }
+  const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+  return { x, y, m: Math.min(m, 1) };
+}
+function update(dt) {
+  G.T += dt;
+  imeWarn = Math.max(0, imeWarn - dt);
+  btnFlash.hand = Math.max(0, btnFlash.hand - dt); btnFlash.broom = Math.max(0, btnFlash.broom - dt);
+  if (G.state !== 'play') return;
+  G.dayT += dt;
+  // 玩家
+  G.players.forEach((p, i) => {
+    if (p.busy > 0) {
+      p.busy -= dt; p.moving = false;
+      if (p.chopping && Math.floor((p.busy + dt) / 0.25) !== Math.floor(p.busy / 0.25)) sfx(520 + Math.random() * 80, 0.04, 'square', 0.04);
+      if (p.busy <= 0 && p.chopping) { p.chopping = false; if (p.hold) p.hold.cut = true; float(board.x + 38, board.y - 14, '切好了', '#8be58a'); sfx(820, 0.08); }
+      if (p.busy <= 0 && p.cleanT) {
+        const t = p.cleanT; p.cleanT = null;
+        if (t.state === 'dirty') { t.state = 'empty'; G.coins += 2; G.dayEarn += 2; float(t.cx, t.cy - 70, '+2 金'); sfx(880, 0.08); }
+      }
+      return;
+    }
+    if (p.ai) { botStep(p, dt); return; }
+    const v = moveVec(i); p.moving = v.m > 0.15;
+    if (p.moving) {
+      p.dx = v.x / v.m; p.dy = v.y / v.m; if (Math.abs(p.dx) > 0.3) p.flip = p.dx < 0 ? -1 : 1;
+      const sp = 270 * dt, nx = p.x + v.x * sp, ny = p.y + v.y * sp;
+      if (!blocked(nx, p.y)) p.x = nx;
+      if (!blocked(p.x, ny)) p.y = ny;
+    }
+  });
+  // 爐台
+  for (const s of stations) {
+    if (s.state === 'cook') { s.t += dt; if (s.t >= COOK) { s.state = 'done'; s.t = 0; sfx(900, 0.12, 'sine', 0.08); } }
+    else if (s.state === 'done') { s.t += dt; if (s.t >= BURN) { s.state = 'burnt'; float(s.x + 44, s.y, '燒焦了！', '#ff6b5e'); sfx(120, 0.3, 'sawtooth'); } }
+  }
+  // 客人
+  G.spawnT += dt;
+  if (G.spawnT >= spawnInt() && G.dayT < DAYLEN - 8) { G.spawnT = 0; if (G.queue < 6) G.queue++; }
+  G.seatT -= dt;
+  if (G.seatT <= 0) {
+    G.seatT = 1.2;
+    const free = tables.filter(t => t.state === 'empty');
+    if (G.queue > 0 && free.length) {
+      const t = pick(free); G.queue--;
+      t.state = 'waiting'; t.order = pick(unlocked()).id; t.pat = patienceMax();
+      const a = GUESTS[G.qi % 4], b = pick(GUESTS.filter(g => g !== a)); t.who = Math.random() < 0.5 ? [a, b] : [b, a]; G.qi++;
+      sfx(600, 0.05, 'sine');
+    }
+  }
+  for (const t of tables) {
+    t.shake = Math.max(0, t.shake - dt);
+    if (t.state === 'waiting') {
+      t.pat -= dt;
+      if (t.pat <= 0) { t.state = 'empty'; G.lost++; G.coins = Math.max(0, G.coins - 5); G.dayEarn -= 5; float(t.cx, t.cy - 80, '客人氣走了 -5', '#ff6b5e'); sfx(110, 0.3, 'sawtooth'); }
+    } else if (t.state === 'eating') { t.t -= dt; if (t.t <= 0) t.state = 'dirty'; }
+  }
+  for (const f of G.floats) { f.t += dt; f.y -= 34 * dt; }
+  G.floats = G.floats.filter(f => f.t < 1.3);
+  if (G.dayT >= DAYLEN) { G.passed = G.dayEarn >= goal(); G.state = 'dayend'; sfx(G.passed ? 880 : 160, 0.4, 'triangle', 0.08); }
+}
+
+/* ---------- 繪圖工具 ---------- */
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function box(x, y, w, h, r, fill, stroke, lw = 3) { rr(x, y, w, h, r); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function txt(s, x, y, size, col = '#fff', align = 'center', bold = true, outline = null) {
+  ctx.font = `${bold ? 'bold ' : ''}${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  if (outline) { ctx.lineWidth = Math.max(3, size / 6); ctx.strokeStyle = outline; ctx.lineJoin = 'round'; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = col; ctx.fillText(s, x, y);
+}
+const em = (s, x, y, size) => txt(s, x, y, size, '#fff', 'center', false);
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function bar(x, y, w, h, ratio, col) { box(x, y, w, h, h / 2, '#2a2420', '#15110e', 2); if (ratio > 0) box(x + 2, y + 2, Math.max(h - 4, (w - 4) * ratio), h - 4, (h - 4) / 2, col); }
+function ic(n, x, y, size) { const im = IMGS['ic_' + n]; if (!ready('ic_' + n)) return; const s = size / Math.max(im.width, im.height); ctx.drawImage(im, x - im.width * s / 2, y - im.height * s / 2, im.width * s, im.height * s); }
+function drawItem(it, x, y, size = 46) { if (it) ic(it.cut ? it.id + '_cut' : it.id, x, y, size); }
+function sprite(n, x, bottom, h, flip = 1) { const im = IMGS[n]; if (!ready(n)) return; const w = im.width * h / im.height; ctx.save(); ctx.translate(x, bottom); ctx.scale(flip, 1); ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); }
+function lock(x, y) { ctx.strokeStyle = '#f3e6c8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y - 5, 8, Math.PI, 0); ctx.stroke(); box(x - 12, y - 5, 24, 19, 4, '#f3e6c8', '#3a2014', 2); }
+function smoke(x, y) { for (const [dx, dy, r] of [[-12, 4, 14], [10, 2, 16], [0, -12, 15], [-4, -26, 10]]) circle(x + dx, y + dy + Math.sin(G.T * 4 + dx) * 2, r, 'rgba(30,28,28,.82)'); }
+
+/* ---------- 場景繪製 ---------- */
+function drawBackground() {
+  if (ready('bg')) ctx.drawImage(IMGS.bg, 0, 0, W, H);
+  else { ctx.fillStyle = '#1b2b2a'; ctx.fillRect(0, 0, W, H); }
+}
+function hl(o) { rr(o.x - 3, o.y - 3, o.w + 6, o.h + 6, 10); ctx.strokeStyle = `rgba(255,255,255,${0.6 + 0.3 * Math.sin(G.T * 8)})`; ctx.lineWidth = 4; ctx.stroke(); }
+function drawCrate(c) {
+  const locked = ING[c.id].day > G.day, cx = c.x + c.w / 2, cy = c.y + c.h / 2;
+  ctx.globalAlpha = locked ? 0.35 : 1; ic(c.id, cx, cy, 52); ctx.globalAlpha = 1;
+  if (locked) lock(cx, cy + 2);
+}
+function drawStation(s) {
+  const cx = s.x + 46, cy = s.y + 44;
+  if (s.state === 'cook') { const g = ctx.createRadialGradient(cx, cy, 5, cx, cy, 50); g.addColorStop(0, 'rgba(255,150,40,.85)'); g.addColorStop(1, 'rgba(255,140,40,0)'); ctx.fillStyle = g; ctx.fillRect(cx - 50, cy - 50, 100, 100); }
+  if (s.state === 'burnt') smoke(cx, cy);
+  else if (s.state === 'done') ic(s.recipe.id, cx, cy - 2 + Math.sin(G.T * 8) * 3, 62);
+  else s.items.forEach((id, i) => ic(CUT[id] ? id + '_cut' : id, cx + (i - (s.items.length - 1) / 2) * 30, cy, s.items.length > 1 ? 40 : 48));
+  txt(ST_NAME[s.type], cx, s.y + s.h - 9, 15, '#fff3d8', 'center', true, '#201008');
+}
+function drawStationFx(s) {
+  const cx = s.x + 46;
+  if (s.state === 'cook') bar(s.x + 6, s.y - 14, s.w - 12, 12, s.t / COOK, '#ffb23e');
+  else if (s.state === 'done') { bar(s.x + 6, s.y - 14, s.w - 12, 12, 1 - s.t / BURN, s.t / BURN > 0.6 ? '#ff5a4a' : '#6fd36a'); if (s.t / BURN > 0.6 && Math.sin(G.T * 14) > 0) txt('!', cx + 44, s.y + 8, 30, '#ff5a4a', 'center', true, '#000'); }
+  else if (s.state === 'idle' && s.items.length) txt('還缺食材', cx + 4, s.y - 8, 15, '#fff', 'center', true, '#000');
+}
+function drawTrash(t) { txt('廚餘', t.x + t.w / 2, t.y + t.h - 10, 15, '#fff3d8', 'center', true, '#201008'); }
+function drawSlots() {
+  for (const s of slots) drawItem(s.item, s.x + s.w / 2, s.y + s.h / 2 - 4, 54);
+  const bx = board.x + board.w / 2, by = board.y + board.h / 2 - 2, c = G.players.find(p => p.chopping);
+  ic('board', bx - 4, by, 70);
+  ctx.save(); ctx.translate(bx + 30, by - 2); if (c) ctx.rotate(Math.sin(G.T * 20) * 0.5 - 0.5);
+  box(-5, -20, 12, 28, 2, '#d5dade', '#4a5056', 2); box(-2, 8, 6, 14, 2, '#7a4a26', '#3a2014', 2); ctx.restore();
+  if (c && c.hold) { const k = 1 - c.busy / CHOP; ic(k > 0.5 ? c.hold.id + '_cut' : c.hold.id, bx - 6, by - 4 + Math.abs(Math.sin(G.T * 20)) * 2, 40); }
+  txt('砧板', bx, board.y + board.h + 2, 15, '#fff3d8', 'center', true, '#201008');
+}
+function drawBoardFx() { const c = G.players.find(p => p.chopping); if (c) bar(board.x + 4, board.y - 18, board.w - 8, 12, 1 - c.busy / CHOP, '#8be58a'); }
+function mood(t) { if (t.state === 'eating') return 1; const r = t.pat / patienceMax(); return r > 0.6 ? 1 : r > 0.3 ? 2 : 3; }
+function drawTable(t) {
+  const sx = t.shake > 0 ? Math.sin(G.T * 60) * 4 : 0, cx = t.cx, cy = t.cy;
+  const occ = t.state === 'waiting' || t.state === 'eating';
+  const low = t.state === 'waiting' && t.pat / patienceMax() < 0.3;
+  if (low) { ctx.fillStyle = `rgba(230,40,30,${0.28 + 0.18 * Math.sin(G.T * 8)})`; rr(t.x - 8, t.y - 8, t.w + 16, t.h + 16, 12); ctx.fill(); }
+  if (occ) {
+    const e = mood(t), bob = t.state === 'eating' ? Math.sin(G.T * 7) * 2 : 0;
+    sprite('guest_' + t.who[0] + '_' + e, cx - 30 + sx, cy - 8 + bob, 96); sprite('guest_' + t.who[1] + '_' + e, cx + 30 + sx, cy - 8 - bob, 96, -1);
+    // 把桌面蓋回去，讓客人看起來坐在桌子後面
+    if (ready('bg')) ctx.drawImage(IMGS.bg, cx - 60, cy - 36, 120, 96, cx - 60, cy - 36, 120, 96);
+  }
+  if (t.state === 'eating') ic(t.order, cx, cy - 2, 58);
+  if (t.state === 'dirty') ic('dirty', cx, cy - 4, 62);
+}
+function drawTableFx(t) {
+  if (t.state === 'waiting') {
+    const r = t.pat / patienceMax(), bx = t.cx, by = t.cy + 2;
+    box(bx - 36, by - 30, 72, 60, 16, 'rgba(255,250,240,.96)', '#3a2014', 3);
+    ic(t.order, bx, by, 56);
+    bar(bx - 48, t.cy + 40, 96, 14, r, r > 0.6 ? '#6fd36a' : r > 0.3 ? '#ffb23e' : '#ff4a3a');
+  } else if (t.state === 'eating') txt('♪', t.cx + 62, t.cy - 70 + Math.sin(G.T * 6) * 4, 26, '#ffe9a0', 'center', true, '#000');
+  else if (t.state === 'dirty') ic('broom', t.cx + 44, t.cy - 44 + Math.sin(G.T * 5) * 4, 40);
+}
+function drawHero(p) {
+  const x = p.x, y = p.y, bob = p.moving ? Math.abs(Math.sin(G.T * 12)) * 5 : 0;
+  ctx.beginPath(); ctx.ellipse(x, y + 16, 28, 13, 0, 0, 7); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill(); ctx.strokeStyle = p.col; ctx.lineWidth = 4; ctx.stroke();
+  sprite(p.img, x, y + 24 - bob, 112, p.flip);
+  box(x - 17, y + 30, 34, 20, 6, p.col); txt(p.tag, x, y + 41, 15, '#fff');
+  if (p.sweep > 0 && p.busy > 0) { ctx.save(); ctx.translate(x + p.dx * 34, y + p.dy * 22); ctx.rotate(Math.sin(G.T * 22) * 0.6); ic('broom', 0, 0, 52); ctx.restore(); }
+  if (p.hold && !p.chopping) drawItem(p.hold, x, y - 108 - bob, 50);
+}
+function drawQueue() {
+  const n = G.queue;
+  for (let i = 0; i < n; i++) sprite('guest_' + GUESTS[(G.qi + i) % 4] + '_1', 720 + i * 44, 800 + Math.sin(G.T * 3 + i) * 2, 76);
+  if (n > 0) { box(684, 700, 40, 36, 10, '#fffaf0', '#3a2014'); txt(String(n), 704, 719, 24, '#3a2014'); }
+}
+
+/* ---------- HUD ---------- */
+function drawHUD() {
+  box(34, 16, 164, 60, 12, '#8a3a2a', '#e8c98a', 4); txt(`DAY  ${G.day}`, 116, 47, 32, '#fff3d8');
+  circle(530, 40, 15, '#ffcf3a', '#f08a1a', 3); for (let a = 0; a < 8; a++) { ctx.beginPath(); ctx.moveTo(530 + Math.cos(a * .785) * 20, 40 + Math.sin(a * .785) * 20); ctx.lineTo(530 + Math.cos(a * .785) * 26, 40 + Math.sin(a * .785) * 26); ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 4; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(1036, 40, 17, 0.5, 5.2); ctx.arc(1044, 36, 14, 4.6, 1.1, true); ctx.fillStyle = '#ffe08a'; ctx.fill();
+  const r = clamp(G.dayT / DAYLEN, 0, 1); box(556, 28, 456, 24, 12, '#33373c', '#15181b', 3); if (r > 0) box(559, 31, Math.max(18, 450 * r), 18, 9, r > 0.85 ? '#ff7a3a' : '#f2b233');
+  box(1310, 20, 160, 52, 26, 'rgba(20,20,22,.8)', '#3a3a3a', 2); ic('coin', 1320, 46, 60); txt(String(G.coins), 1456, 47, 30, '#fff', 'right');
+  const ok = G.dayEarn >= goal(); txt(`今日 ${G.dayEarn} / 目標 ${goal()}`, 1470, 92, 18, ok ? '#8be58a' : '#ffe9a0', 'right', true, '#000');
+  box(BTN_PAUSE.x, BTN_PAUSE.y, BTN_PAUSE.w, BTN_PAUSE.h, 12, '#3a2a22', '#c9a56a', 4); box(1533, 30, 9, 32, 3, '#f3e6c8'); box(1549, 30, 9, 32, 3, '#f3e6c8');
+  // 食譜條
+  const rs = unlocked(), w = 190, x0 = 800 - rs.length * w / 2;
+  rs.forEach((rc, i) => {
+    const x = x0 + i * w; box(x + 4, 846, w - 8, 44, 10, 'rgba(20,16,14,.78)', '#6b4a30', 2);
+    rc.ing.forEach((k, j) => ic(CUT[k] ? k + '_cut' : k, x + 26 + j * 32, 868, 30));
+    txt(`${ST_NAME[rc.st]} →`, x + 26 + rc.ing.length * 32 - 10, 869, 17, '#f3e6c8', 'left', true);
+    ic(rc.id, x + w - 30, 868, 38);
+  });
+  // 虛擬搖桿
+  circle(JOY.x, JOY.y, JOY.r, 'rgba(255,255,255,.07)', 'rgba(255,255,255,.4)', 4);
+  const kx = JOY.x + joy.x * 55, ky = JOY.y + joy.y * 55; circle(kx, ky, 54, 'rgba(200,205,210,.55)', 'rgba(255,255,255,.6)', 3);
+  ctx.fillStyle = 'rgba(255,255,255,.85)';
+  for (const [a, b] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { ctx.beginPath(); ctx.moveTo(kx + a * 36, ky + b * 36); ctx.lineTo(kx + a * 22 + b * 10, ky + b * 22 + a * 10); ctx.lineTo(kx + a * 22 - b * 10, ky + b * 22 - a * 10); ctx.fill(); }
+  // 動作鍵
+  const bh = btnFlash.hand > 0 ? 0.92 : 1, bb = btnFlash.broom > 0 ? 0.92 : 1;
+  circle(BTN_HAND.x, BTN_HAND.y, BTN_HAND.r * bh, '#2f6fd0', '#dfe9f5', 7); txt('拿／放', BTN_HAND.x, BTN_HAND.y + 2, 34 * bh, '#fff', 'center', true, '#173a78');
+  circle(BTN_BROOM.x, BTN_BROOM.y, BTN_BROOM.r * bb, '#3f8a34', '#e8d9a0', 7); ic('broom', BTN_BROOM.x, BTN_BROOM.y, 92 * bb);
+  const k = G.mode === 1 ? ['空白鍵', 'E'] : ['F', 'G'];
+  txt(k[0], BTN_HAND.x, BTN_HAND.y + 86, 16, '#fff', 'center', true, '#000'); txt(k[1], BTN_BROOM.x, BTN_BROOM.y + 86, 16, '#fff', 'center', true, '#000');
+}
+function dim(a = 0.72) { ctx.fillStyle = `rgba(8,10,12,${a})`; ctx.fillRect(0, 0, W, H); }
+function button(b, label, col) { box(b.x, b.y, b.w, b.h, 18, col, '#f3e6c8', 4); txt(label, b.x + b.w / 2, b.y + b.h / 2 + 1, 30, '#fff'); }
+function drawMenu() {
+  dim(0.8);
+  sprite('hero_machao', 190, 640, 320); sprite('hero_zhugeliang', 1410, 640, 320, -1);
+  txt('餐館經營', 800, 150, 96, '#ffd98a', 'center', true, '#3a1a10'); txt("KITCHEN · PORTFOLIO DEMO", 800, 228, 30, '#f3e6c8');
+  box(330, 280, 940, 320, 20, 'rgba(30,22,18,.92)', '#8a5a36', 4);
+  const L = [
+    '①  拿食材 → 白菜、豬肉、辣椒要先到砧板切 → 下鍋 → 煮好端給點那道菜的桌子',
+    '②  桌上的條是耐心，見紅還沒上菜就會氣走（扣 5 金）',
+    '③  菜煮好放太久會燒焦，記得及時起鍋；拿錯可丟廚餘或先放備菜台',
+    '④  客人吃完會留下髒桌，用掃把清乾淨才能再坐新客人',
+    '⑤  營收達標進入下一天並解鎖新菜；單人模式過關後可請一位 AI 幫手上菜、掃桌',
+  ];
+  L.forEach((s, i) => txt(s, 370, 322 + i * 44, 23, '#f7efe0', 'left', false));
+  txt('單人：WASD／方向鍵移動　空白鍵＝拿放　E＝掃把　　觸控：左下搖桿＋右下按鈕', 800, 548, 20, '#ffd98a');
+  txt('雙人：P1 WASD＋F／G　　P2 方向鍵＋Enter(K)／L', 800, 578, 20, '#ffd98a');
+  button(MENU_B1, '單人開始', '#b8452f'); button(MENU_B2, '雙人同機合作', '#2f6fd0');
+  txt('也可按鍵盤 1 或 2', 800, 760, 18, '#aaa', 'center', false);
+}
+function drawDayEnd() {
+  dim();
+  box(440, 200, 720, 520, 24, 'rgba(34,24,18,.96)', '#c9a56a', 5);
+  txt(`第 ${G.day} 天打烊`, 800, 270, 56, '#ffd98a');
+  txt(`今日營收　${G.dayEarn} / ${goal()}`, 800, 360, 34, G.passed ? '#8be58a' : '#ff8a7a');
+  txt(`上菜 ${G.served} 桌　　氣走 ${G.lost} 桌`, 800, 420, 28, '#f3e6c8');
+  txt(G.passed ? '達標！明天客人會更多' : '沒達標，這一天重來一次', 800, 490, 28, '#fff');
+  if (G.passed) { const n = RECIPES.filter(r => r.day === G.day + 1); if (n.length) txt(`新菜解鎖：${n.map(r => r.name).join('　')}`, 800, 540, 26, '#ffd98a'); }
+  button(END_B, G.passed ? '下一天' : '再挑戰一次', G.passed ? '#3f8a34' : '#b8452f');
+}
+function drawPickHelper() {
+  dim();
+  box(380, 150, 840, 580, 24, 'rgba(34,24,18,.96)', '#c9a56a', 5);
+  txt(`第 ${G.day} 天打烊　達標！`, 800, 205, 46, '#ffd98a');
+  txt(`今日營收　${G.dayEarn} / ${goal()}　　上菜 ${G.served} 桌　氣走 ${G.lost} 桌`, 800, 262, 24, '#8be58a');
+  { const n = RECIPES.filter(r => r.day === G.day + 1); if (n.length) txt(`新菜解鎖：${n.map(r => r.name).join('　')}`, 800, 300, 22, '#ffd98a'); }
+  txt('請一位幫手：會自動上菜、打掃用餐區', 800, 350, 30, '#fff');
+  helperCards().forEach((c, i) => {
+    box(c.x, c.y, c.w, c.h2, 18, '#4a3222', '#e9c07a', 4);
+    sprite('hero_' + c.h.id, c.x + c.w / 2, c.y + 182, 168);
+    txt(c.h.name, c.x + c.w / 2, c.y + 212, 28, '#ffd98a');
+    box(c.x + 10, c.y + 10, 34, 30, 8, '#e9c07a'); txt(String(i + 1), c.x + 27, c.y + 26, 20, '#3a2014');
+  });
+  box(SKIP_B.x, SKIP_B.y, SKIP_B.w, SKIP_B.h, 12, '#5a5048', '#b9a98a', 3); txt('先不用幫手', SKIP_B.x + SKIP_B.w / 2, SKIP_B.y + SKIP_B.h / 2 + 1, 22, '#fff');
+}
+
+function draw() {
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  drawBackground();
+  crates.forEach(drawCrate); stations.forEach(drawStation); drawTrash(trash); drawSlots();
+  const list = [...tables.map(t => ({ y: t.cy, f: () => drawTable(t) })), ...G.players.map(p => ({ y: p.y, f: () => drawHero(p) }))];
+  list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+  if (G.state === 'play') for (const p of G.players) { if (p.ai) continue; const t = target(p); if (t) hl(t); }
+  stations.forEach(drawStationFx); drawBoardFx(); tables.forEach(drawTableFx);
+  drawQueue();
+  for (const f of G.floats) { ctx.globalAlpha = clamp(1.3 - f.t, 0, 1); txt(f.txt, f.x, f.y, 26, f.col, 'center', true, '#201008'); ctx.globalAlpha = 1; }
+  drawHUD();
+  if (imeWarn > 0) { box(480, 110, 640, 56, 14, 'rgba(160,30,20,.92)', '#ffd98a', 3); txt('偵測到中文輸入法，請按 Shift 切成英文再操作', 800, 139, 24, '#fff'); }
+  if (G.state === 'menu') drawMenu();
+  else if (G.state === 'pause') { dim(0.6); txt('暫停中', 800, 420, 80, '#ffd98a', 'center', true, '#3a1a10'); txt('點一下畫面或按 P 繼續', 800, 500, 28, '#fff'); }
+  else if (G.state === 'dayend') (picking() ? drawPickHelper : drawDayEnd)();
+}
+
+G.mode = 1; resetDay(); G.state = 'menu';
+window.__game = { hand, broom, update, startGame, stations, tables, slots, board, target, blocked, inter, pickHelper, botPlan };
+let last = performance.now();
+function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); draw(); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
