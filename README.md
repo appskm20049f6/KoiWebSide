@@ -21,3 +21,5 @@
 首頁聯絡區提供 KOISHOGI YouTube 頻道連結。
 
 網頁設計：棋間 `designs/shogi.html` 與森邸 `designs/property-auction.html` 為獨立純 HTML 展示，樣式與互動皆內嵌。
+
+開發工具：`$landing-page-design`（專案級 Codex skill），位於 `.agents/skills/landing-page-design/`；詳細上游版本與授權見其中的 SOURCE.md。
