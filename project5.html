@@ -3,14 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="將抽獎、問答、投票、活動紀錄和訊息分析整合成一套網頁後台，支援 CSV／JSON 匯出與權限檢查。">
+
 <meta name="theme-color" content="#0e2534">
-<title>Discord Bot 活動管理後台｜陳黎宇 Riyu Chen</title>
+<title>Discord Bot 活動管理後台｜社群數據分析｜陳黎宇 Riyu Chen</title>
 <link rel="stylesheet" href="style.css">
+
+<meta name="description" content="Discord Bot ＋ Express 活動管理 Dashboard 案例：抽獎、投票、活動紀錄、CSV／JSON 匯出、Chart.js 活躍時段統計、伺服器及頻道權限管理。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://appskm20049f6.github.io/KoiWebSide/project5.html">
+<link rel="icon" type="image/svg+xml" href="https://appskm20049f6.github.io/KoiWebSide/img/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Discord Bot 活動管理後台｜社群數據分析｜陳黎宇 Riyu Chen">
+<meta property="og:description" content="Discord Bot ＋ Express 活動管理 Dashboard 案例：抽獎、投票、活動紀錄、CSV／JSON 匯出、Chart.js 活躍時段統計、伺服器及頻道權限管理。">
+<meta property="og:url" content="https://appskm20049f6.github.io/KoiWebSide/project5.html">
+<meta property="og:site_name" content="陳黎宇 Riyu Chen｜遊戲營運行銷與開發作品集">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://appskm20049f6.github.io/KoiWebSide/img/og/project5.jpg">
+<meta property="og:image:secure_url" content="https://appskm20049f6.github.io/KoiWebSide/img/og/project5.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Discord Bot 活動管理後台案例封面，右側為已模糊成員名稱的實際活躍時段圖表。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discord Bot 活動管理後台｜社群數據分析｜陳黎宇 Riyu Chen">
+<meta name="twitter:description" content="Discord Bot ＋ Express 活動管理 Dashboard 案例：抽獎、投票、活動紀錄、CSV／JSON 匯出、Chart.js 活躍時段統計、伺服器及頻道權限管理。">
+<meta name="twitter:image" content="https://appskm20049f6.github.io/KoiWebSide/img/og/project5.jpg">
+<meta name="twitter:image:alt" content="Discord Bot 活動管理後台案例封面，右側為已模糊成員名稱的實際活躍時段圖表。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://appskm20049f6.github.io/KoiWebSide/project5.html#page","url":"https://appskm20049f6.github.io/KoiWebSide/project5.html","name":"Discord Bot 活動管理後台｜社群數據分析｜陳黎宇 Riyu Chen","description":"Discord Bot ＋ Express 活動管理 Dashboard 案例：抽獎、投票、活動紀錄、CSV／JSON 匯出、Chart.js 活躍時段統計、伺服器及頻道權限管理。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://appskm20049f6.github.io/KoiWebSide/img/og/project5.jpg","width":1200,"height":630},"mainEntity":{"@type":"CreativeWork","name":"Discord Bot 活動管理後台","description":"Discord Bot ＋ Express 活動管理 Dashboard 案例：抽獎、投票、活動紀錄、CSV／JSON 匯出、Chart.js 活躍時段統計、伺服器及頻道權限管理。","url":"https://appskm20049f6.github.io/KoiWebSide/project5.html","creator":{"@type":"Person","@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#person","name":"陳黎宇"},"image":"https://appskm20049f6.github.io/KoiWebSide/img/og/project5.jpg"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://appskm20049f6.github.io/KoiWebSide/index.html"},{"@type":"ListItem","position":2,"name":"Discord Bot 活動管理後台","item":"https://appskm20049f6.github.io/KoiWebSide/project5.html"}]}]}</script>
 </head>
 <body><a class="skip" href="#main">跳至主要內容</a>
-<header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="返回首頁"><span class="monogram">RC</span><span>RIYU CHEN<span class="brand-sub">GAME &amp; DIGITAL PROJECTS</span></span></a><nav aria-label="網站導覽"><a href="index.html#works">作品</a><a href="games.html">小遊戲</a><a href="index.html#career">經歷</a><a href="index.html#skills">技能</a><a class="nav-contact" href="index.html#contact">聯絡我 ↗</a></nav></div></header>
+<header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="返回首頁"><span class="monogram">RC</span><span>RIYU CHEN<span class="brand-sub">GAME &amp; DIGITAL PROJECTS</span></span></a><nav aria-label="網站導覽"><a href="index.html#works">作品</a><a href="games.html">小遊戲</a><a href="index.html#career">經歷</a><a href="index.html#skills">技能</a><a href="services.html" aria-label="接案服務與報價"><span class="nav-service-full">接案服務與報價</span><span class="nav-service-short">接案報價</span></a><a class="nav-contact" href="index.html#contact">聯絡我 ↗</a></nav></div></header>
 <main id="main" class="shell detail-page"><a class="back" href="index.html#works">← 返回作品集</a><div class="detail-top"><div><p class="kicker ink">COMMUNITY · CASE STUDY</p><h1>Discord Bot 活動管理後台</h1><p class="detail-intro">將抽獎、問答、投票、活動紀錄和訊息分析整合成一套網頁後台，支援 CSV／JSON 匯出與權限檢查。</p><div class="tags"><span>Node.js</span><span>Express</span><span>Chart.js</span></div></div><div class="visual live-image dashboard-image"><img src="img/pro5_1.png" alt="後台活躍時段分布圖表（成員名稱已模糊）" width="923" height="841" loading="lazy"><span class="visual-caption">實際後台截圖</span></div></div><div class="detail-grid"><article><span>01 / CHALLENGE</span><h2>需求與問題</h2><p>跨伺服器管理社群活動時，單靠聊天室指令不易統整活動紀錄和分析。</p></article><article><span>02 / APPROACH</span><h2>設計與實作</h2><p>整合 discord.js v14、Express API 與分頁式 Dashboard。</p></article><article class="full"><span>03 / FEATURES</span><h2>主要功能</h2><ul><li>伺服器／頻道／Thread 分組選擇及權限檢查</li><li>問答抽獎、投票、活動紀錄</li><li>CSV 解析、搜尋與圖表分析</li><li>訊息趨勢及活躍分布</li><li>JSON 匯出與檔案管理。</li></ul></article><article class="full"><span>04 / CONSIDERATIONS</span><h2>使用與限制</h2><p>需要 Discord Bot 權限與相應部署，大型資料量仍需持續優化。</p></article></div><p class="detail-note">作品集僅呈現功能與實作經驗，不展示未授權原始資料、第三方個資或客戶素材。</p><a class="button dark" href="index.html#works">查看其他作品 ↗</a></main>
-<footer class="site-footer"><div class="shell footer-row"><span>© 2026 RIYU CHEN｜Game Operations &amp; Development</span><div class="footer-links"><a href="mailto:appskm20049f6@gmail.com">Email ↗</a><a href="https://www.facebook.com/jinreiu">Facebook ↗</a><a href="index.html#contact">Discord · yukiri_s ↗</a></div></div></footer>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 RIYU CHEN｜Game Operations &amp; Development</span><div class="footer-links"><a href="mailto:appskm20049f6@gmail.com">Email ↗</a><a href="https://www.facebook.com/jinreiu">Facebook ↗</a><a href="index.html#contact">Discord · yukiri_s ↗</a><a href="sitemap.xml">網站地圖</a></div></div></footer>
 
 </body></html>

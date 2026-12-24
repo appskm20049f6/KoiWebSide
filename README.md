@@ -9,3 +9,7 @@
 - 具示意圖標題的圖為功能流程示意，而非實際介面截圖。
 
 本網站只展示可公開作品、匿名案例與能力摘要；不包含未授權客戶資料或私人專案連結。
+
+## SEO / 社群預覽
+
+各 HTML 頁面有個別標題、描述、canonical URL、Open Graph、Twitter/X large card、robots meta 與 JSON-LD。預覽圖位於 `img/og/`（1200×630 JPEG）。網站地圖： https://appskm20049f6.github.io/KoiWebSide/sitemap.xml 。此為 GitHub Pages 專案子路徑；robots.txt 若要在搜尋引擎治理全網域，應置於主機根路徑（不是本專案子目錄）。沒有因本專案修改其他 repository 或根網域規則。搜尋平台的收錄、排名及預覽更新由各平台決定。

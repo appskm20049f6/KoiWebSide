@@ -3,14 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="關鍵字、留言時間與抽獎人數設定，降低人工核對留言的重複操作；實際姓名仍受 API 權限限制。">
+
 <meta name="theme-color" content="#0e2534">
-<title>Facebook 留言抽獎工具｜陳黎宇 Riyu Chen</title>
+<title>Facebook 留言抽獎工具｜Python 社群活動管理｜陳黎宇 Riyu Chen</title>
 <link rel="stylesheet" href="style.css">
+
+<meta name="description" content="陳黎宇製作的 Python Facebook 留言抽獎工具案例。支援貼文關鍵字、留言時間與抽獎人數設定，整理結果；需適當 Graph API 權限。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://appskm20049f6.github.io/KoiWebSide/project1.html">
+<link rel="icon" type="image/svg+xml" href="https://appskm20049f6.github.io/KoiWebSide/img/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Facebook 留言抽獎工具｜Python 社群活動管理｜陳黎宇 Riyu Chen">
+<meta property="og:description" content="陳黎宇製作的 Python Facebook 留言抽獎工具案例。支援貼文關鍵字、留言時間與抽獎人數設定，整理結果；需適當 Graph API 權限。">
+<meta property="og:url" content="https://appskm20049f6.github.io/KoiWebSide/project1.html">
+<meta property="og:site_name" content="陳黎宇 Riyu Chen｜遊戲營運行銷與開發作品集">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://appskm20049f6.github.io/KoiWebSide/img/og/project1.jpg">
+<meta property="og:image:secure_url" content="https://appskm20049f6.github.io/KoiWebSide/img/og/project1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Facebook 留言抽獎工具案例封面，呈現條件篩選、抽獎設定、結果整理功能流程。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Facebook 留言抽獎工具｜Python 社群活動管理｜陳黎宇 Riyu Chen">
+<meta name="twitter:description" content="陳黎宇製作的 Python Facebook 留言抽獎工具案例。支援貼文關鍵字、留言時間與抽獎人數設定，整理結果；需適當 Graph API 權限。">
+<meta name="twitter:image" content="https://appskm20049f6.github.io/KoiWebSide/img/og/project1.jpg">
+<meta name="twitter:image:alt" content="Facebook 留言抽獎工具案例封面，呈現條件篩選、抽獎設定、結果整理功能流程。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://appskm20049f6.github.io/KoiWebSide/project1.html#page","url":"https://appskm20049f6.github.io/KoiWebSide/project1.html","name":"Facebook 留言抽獎工具｜Python 社群活動管理｜陳黎宇 Riyu Chen","description":"陳黎宇製作的 Python Facebook 留言抽獎工具案例。支援貼文關鍵字、留言時間與抽獎人數設定，整理結果；需適當 Graph API 權限。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://appskm20049f6.github.io/KoiWebSide/img/og/project1.jpg","width":1200,"height":630},"mainEntity":{"@type":"CreativeWork","name":"Facebook 留言抽獎工具","description":"陳黎宇製作的 Python Facebook 留言抽獎工具案例。支援貼文關鍵字、留言時間與抽獎人數設定，整理結果；需適當 Graph API 權限。","url":"https://appskm20049f6.github.io/KoiWebSide/project1.html","creator":{"@type":"Person","@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#person","name":"陳黎宇"},"image":"https://appskm20049f6.github.io/KoiWebSide/img/og/project1.jpg"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://appskm20049f6.github.io/KoiWebSide/index.html"},{"@type":"ListItem","position":2,"name":"Facebook 留言抽獎工具","item":"https://appskm20049f6.github.io/KoiWebSide/project1.html"}]}]}</script>
 </head>
 <body><a class="skip" href="#main">跳至主要內容</a>
-<header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="返回首頁"><span class="monogram">RC</span><span>RIYU CHEN<span class="brand-sub">GAME &amp; DIGITAL PROJECTS</span></span></a><nav aria-label="網站導覽"><a href="index.html#works">作品</a><a href="games.html">小遊戲</a><a href="index.html#career">經歷</a><a href="index.html#skills">技能</a><a class="nav-contact" href="index.html#contact">聯絡我 ↗</a></nav></div></header>
+<header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="返回首頁"><span class="monogram">RC</span><span>RIYU CHEN<span class="brand-sub">GAME &amp; DIGITAL PROJECTS</span></span></a><nav aria-label="網站導覽"><a href="index.html#works">作品</a><a href="games.html">小遊戲</a><a href="index.html#career">經歷</a><a href="index.html#skills">技能</a><a href="services.html" aria-label="接案服務與報價"><span class="nav-service-full">接案服務與報價</span><span class="nav-service-short">接案報價</span></a><a class="nav-contact" href="index.html#contact">聯絡我 ↗</a></nav></div></header>
 <main id="main" class="shell detail-page"><a class="back" href="index.html#works">← 返回作品集</a><div class="detail-top"><div><p class="kicker ink">COMMUNITY · CASE STUDY</p><h1>Facebook 留言抽獎工具</h1><p class="detail-intro">關鍵字、留言時間與抽獎人數設定，降低人工核對留言的重複操作；實際姓名仍受 API 權限限制。</p><div class="tags"><span>Python</span><span>Graph API</span><span>活動管理</span></div></div><div class="visual schematic lottery" aria-label="功能示意圖"><div class="mock"><span>活動條件</span><div class="mock-row">關鍵字 <b>指定留言</b></div><div class="mock-row">活動時間 <b>有效區間</b></div><div class="mock-row">中獎人數 <b>設定</b></div><div class="mock-button">篩選 → 抽出名單</div></div><span class="visual-caption">功能示意</span></div></div><div class="detail-grid"><article><span>01 / CHALLENGE</span><h2>需求與問題</h2><p>Facebook 含大量留言的活動需要依條件篩選，而管理者逐筆人工核對效率不佳。</p></article><article><span>02 / APPROACH</span><h2>設計與實作</h2><p>以 Python 製作一個使用表單設定貼文、關鍵字、時間和抽獎人數的工具。</p></article><article class="full"><span>03 / FEATURES</span><h2>主要功能</h2><ul><li>指定貼文搜尋</li><li>關鍵字及時間區間過濾</li><li>抽取多人</li><li>結果整理。</li></ul></article><article class="full"><span>04 / CONSIDERATIONS</span><h2>使用與限制</h2><p>Facebook API 權限限制下無法直接取得留言者姓名，實際執行需要適當權杖。</p></article></div><p class="detail-note">作品集僅呈現功能與實作經驗，不展示未授權原始資料、第三方個資或客戶素材。</p><a class="button dark" href="index.html#works">查看其他作品 ↗</a></main>
-<footer class="site-footer"><div class="shell footer-row"><span>© 2026 RIYU CHEN｜Game Operations &amp; Development</span><div class="footer-links"><a href="mailto:appskm20049f6@gmail.com">Email ↗</a><a href="https://www.facebook.com/jinreiu">Facebook ↗</a><a href="index.html#contact">Discord · yukiri_s ↗</a></div></div></footer>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 RIYU CHEN｜Game Operations &amp; Development</span><div class="footer-links"><a href="mailto:appskm20049f6@gmail.com">Email ↗</a><a href="https://www.facebook.com/jinreiu">Facebook ↗</a><a href="index.html#contact">Discord · yukiri_s ↗</a><a href="sitemap.xml">網站地圖</a></div></div></footer>
 
 </body></html>
