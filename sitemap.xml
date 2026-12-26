@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://appskm20049f6.github.io/KoiWebSide/index.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/index.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://appskm20049f6.github.io/KoiWebSide/games.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://appskm20049f6.github.io/KoiWebSide/services.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://appskm20049f6.github.io/KoiWebSide/project1.html</loc><lastmod>2026-12-24</lastmod></url>
@@ -18,4 +18,10 @@
   <url><loc>https://appskm20049f6.github.io/KoiWebSide/casebook.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://appskm20049f6.github.io/KoiWebSide/designs/shogi.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://appskm20049f6.github.io/KoiWebSide/designs/property-auction.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/works.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/works-game.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/works-community.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/works-automation.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/works-web.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://appskm20049f6.github.io/KoiWebSide/works-tools.html</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
