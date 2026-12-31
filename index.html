@@ -31,6 +31,75 @@
 <meta name="twitter:image:alt" content="陳黎宇遊戲營運行銷與開發作品集預覽，展示群英造橋、三國椅子疊高挑戰、群英烙餅攤。">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#website","url":"https://appskm20049f6.github.io/KoiWebSide/index.html","name":"陳黎宇 Riyu Chen｜遊戲營運行銷與開發作品集","alternateName":"Riyu Chen Portfolio","inLanguage":"zh-Hant","publisher":{"@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#person"}},{"@type":"ProfilePage","@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#page","url":"https://appskm20049f6.github.io/KoiWebSide/index.html","name":"陳黎宇 Riyu Chen｜遊戲營運行銷 X 獨立遊戲設計與開發｜作品集","description":"陳黎宇（Riyu Chen）｜遊戲營運與廣告數據自動化、HTML5 互動遊戲與 Playable Ads、Discord 社群系統、商務網頁與金流整合。探索精選案例、24 項完整作品及接案報價。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://appskm20049f6.github.io/KoiWebSide/img/og/home.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#person"}},{"@type":"Person","@id":"https://appskm20049f6.github.io/KoiWebSide/index.html#person","name":"陳黎宇","alternateName":"Riyu Chen","url":"https://appskm20049f6.github.io/KoiWebSide/index.html","jobTitle":"遊戲行銷企劃、獨立遊戲設計與開發","description":"遊戲營運行銷、廣告數據分析、AI 工作流程、HTML5 互動遊戲、Discord Bot、跨端遊戲原型、商務網頁及金流整合。","knowsAbout":["遊戲營運行銷","Game Operations and Marketing","獨立遊戲設計與開發","Independent Game Development","HTML5","Playable Ads","Discord Bot","AI Automation","JavaScript","MCP","KIF 棋譜","將棋教材設計","React","TypeScript","資料整合"],"sameAs":["https://www.facebook.com/jinreiu","https://www.youtube.com/@Koishogi"]}]}</script>
 <link rel="stylesheet" href="portfolio-showcase.css?v=20261226-1">
+<style id="home-spacing-polish">
+/* Homepage spacing and controls. Preserve the existing visual identity. */
+html { scroll-padding-top: 86px; }
+.nav { height: 72px; }
+.nav nav { gap: 22px; }
+.nav-contact { padding: 10px 16px; border-radius: 6px; }
+.hero-grid { gap: 44px; padding-block: 54px 58px; }
+.hero .name { margin-top: 20px; margin-bottom: 10px; }
+.hero h1 { line-height: 1.23; }
+.hero-en { margin-top: 16px; }
+.hero-intro { margin-top: 18px; line-height: 1.8; }
+.hero-actions { gap: 12px; margin-top: 24px; }
+.button { min-height: 48px; padding: 11px 20px; border-radius: 6px; gap: 8px; line-height: 1.5; transition: background-color .16s, border-color .16s, color .16s; }
+.button:hover { transform: none; }
+.button.primary:hover { background-color: #c3f6d9; border-color: #c3f6d9; }
+.button.secondary:hover { background-color: #ffffff12; border-color: #b9d4d0c4; }
+.button.dark:hover { background-color: #174557; }
+.hero-evidence { gap: 12px; }
+.hero-shot span { bottom: 8px; left: 8px; }
+.stats { margin-top: 20px; padding: 17px 8px; }
+.stats div { gap: 5px; }
+.section { padding-block: 52px; }
+.section-head { margin-bottom: 24px; gap: 20px; }
+.section-head h2 { margin-top: 6px; }
+.feature-grid { gap: 24px; }
+.feature-copy { padding: 22px; gap: 10px; }
+.feature-card.lead .feature-copy { padding: 28px; }
+.feature-link { padding-top: 12px; padding-bottom: 3px; }
+.showcase-cta { margin-top: 28px; gap: 18px; }
+.category-grid { gap: 20px; }
+.category-copy { padding: 20px; gap: 8px; }
+.career-card { padding: 22px; }
+.contact-methods { gap: 10px; }
+.discord-contact button { min-height: 34px; border-radius: 6px; padding-inline: 9px; }
+@media (max-width: 1000px) {
+  .hero-grid { gap: 30px; padding-block: 48px; }
+  .nav nav { gap: 14px; }
+  .feature-card.lead .feature-copy { padding: 24px; }
+}
+@media (max-width: 680px) {
+  html { scroll-padding-top: 118px; }
+  .nav { height: auto; }
+  .nav nav { gap: 8px 12px; flex-wrap: wrap; }
+  .nav nav a { min-height: 34px; display: inline-flex; align-items: center; }
+  .nav-contact { padding: 7px 10px; }
+  .hero-grid { gap: 24px; padding-block: 30px 36px; }
+  .hero .name { margin-top: 14px; margin-bottom: 8px; }
+  .hero-intro { margin-top: 16px; }
+  .hero-actions { margin-top: 20px; gap: 10px; }
+  .hero-actions .button { flex: 1 1 140px; min-height: 46px; padding: 10px 12px; }
+  .hero-evidence { gap: 9px; }
+  .stats { margin-top: 16px; padding: 12px 6px; }
+  .section { padding-block: 38px; }
+  .section-head { gap: 12px; margin-bottom: 18px; }
+  .feature-grid, .category-grid { gap: 16px; }
+  .feature-copy, .feature-card.lead .feature-copy { padding: 18px; gap: 9px; }
+  .category-copy { padding: 14px; gap: 6px; }
+  .career-card { padding: 18px; }
+  .showcase-cta { margin-top: 22px; gap: 12px; }
+}
+@media (max-width: 360px) {
+  .nav nav { gap: 4px 8px; }
+  .nav nav a { min-height: 30px; }
+  .hero-actions .button { flex-basis: 132px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
+</style>
 </head>
 <body><a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header"><div class="shell nav"><a class="brand" href="index.html" aria-label="返回首頁"><span class="monogram">RC</span><span>RIYU CHEN<span class="brand-sub">GAME &amp; DIGITAL PROJECTS</span></span></a><nav aria-label="網站導覽"><a href="works.html">作品庫</a><a href="games.html">小遊戲</a><a href="index.html#career">經歷</a><a href="index.html#skills">技能</a><a href="services.html" aria-label="接案服務與報價"><span class="nav-service-full">接案服務與報價</span><span class="nav-service-short">接案報價</span></a><a class="nav-contact" href="index.html#contact">聯絡我 ↗</a></nav></div></header>
